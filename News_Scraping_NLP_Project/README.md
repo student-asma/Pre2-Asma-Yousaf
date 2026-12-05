@@ -127,7 +127,7 @@ news_scraping_project/
 
 ---
 
-## 5. Step-by-Step Setup & Execution Guide (For Any New User)
+## 5. Step-by-Step Setup & Execution Guide
 
 ### Step 1: Clone the Repository & Navigate to the Folder
 ```bash
