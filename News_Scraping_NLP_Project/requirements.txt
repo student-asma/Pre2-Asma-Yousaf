@@ -1,0 +1,28 @@
+# Core Data Processing & Scientific Computing
+numpy>=1.26.0
+pandas>=2.1.0
+scipy>=1.11.0
+scikit-learn>=1.4.0
+
+# Web Scraping & RSS Parsing (Step 1)
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+feedparser>=6.0.10
+selenium>=4.18.0
+python-dotenv>=1.0.0
+
+# Pre-trained Semantic Embeddings (Step 5 — all-MiniLM-L6-v2 ONNX Runtime)
+onnxruntime>=1.17.0
+tokenizers>=0.15.0
+
+# Transformer Fine-Tuning & Evaluation (Step 8 & Step 9)
+torch>=2.2.0
+transformers>=4.40.0
+accelerate>=0.29.0
+safetensors>=0.4.2
+
+# Visualization & Notebooks
+matplotlib>=3.8.0
+seaborn>=0.13.0
+jupyter>=1.0.0
+nbformat>=5.10.0

@@ -1,0 +1,27 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Large binary model weights & full embeddings (>100MB GitHub limit)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.npy
+Model_Result/checkpoints/
+Model_Result/best_model/
+
+# Local private env overrides (keep template .env with placeholders only)
+.env.local
+.env.secret
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,74 @@
+{
+  "stage": "Step 3, Step 4 & Step 5: Article Summarization & Pre-trained Semantic Embedding Feature Engineering",
+  "project_name": "End-to-End News Article Processing, Clustering, and Classification Pipeline",
+  "random_seed": 42,
+  "input_paths": {
+    "clean_data_csv": "Clean_Data/clean_data.csv"
+  },
+  "output_paths": {
+    "processed_data_csv": "Processed_Data/processed_data.csv",
+    "embeddings_npy": "Processed_Data/embeddings.npy",
+    "processed_summary_json": "Processed_Data/summary.json"
+  },
+  "llm_api_settings": {
+    "provider": "Google Gemini API (Multi-Key Parallel Batch Summarization)",
+    "api_endpoint": "https://generativelanguage.googleapis.com/v1beta",
+    "model_name": "models/gemini-3.1-flash-lite",
+    "active_model_pool": [
+      "models/gemini-3.1-flash-lite",
+      "models/gemini-3.5-flash-lite",
+      "models/gemini-flash-lite-latest"
+    ],
+    "api_key_env_var": "GEMINI_API_KEY",
+    "temperature": 0.1,
+    "max_output_tokens_per_batch": 16384,
+    "articles_per_api_batch": 60,
+    "retry_batch_size": 25,
+    "parallel_workers": 15,
+    "rate_limit_delay_sec": 0.15,
+    "request_timeout_sec": 75,
+    "max_retries": 8,
+    "retry_backoff_base_sec": 2.0
+  },
+  "summarization_rules": {
+    "max_sentences": 5,
+    "min_sentences": 2,
+    "max_input_content_chars": 520,
+    "input_fields": ["Title", "Description", "Content"],
+    "output_column_name": "Summary",
+    "preserve_central_entities_and_facts": true,
+    "single_method_pure_llm_api": true,
+    "system_prompt": "You are an objective news summarization assistant. Summarize each provided news article using its Title, Description, and Content into a concise, factual summary of 3 to 4 sentences (strictly no more than 5 sentences). Preserve the central topic, key entities, and main developments. Output strictly one line per article in the format: ID|Summary text"
+  },
+  "feature_engineering_settings": {
+    "method": "Pre-trained Transformer Semantic Embeddings (Sentence-BERT)",
+    "embedding_model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dimension": 384,
+    "use_tfidf": false,
+    "apply_pca": false,
+    "primary_inputs": ["Title", "Summary"],
+    "input_combination_strategy": "combined_title_and_summary",
+    "max_seq_length": 128,
+    "batch_size": 128,
+    "pooling_strategy": "mean_pooling",
+    "apply_l2_normalization": true,
+    "feature_column_prefix": "emb_",
+    "float_precision_decimals": 4,
+    "text_normalization": {
+      "unicode_nfkc_cleanup": true,
+      "strip_urls_and_html": true,
+      "collapse_whitespace": true,
+      "preserve_natural_syntax_for_transformer": true
+    }
+  },
+  "split_settings": {
+    "input_csv": "Cluster_Data/cluster_data.csv",
+    "output_dir": "Train-Test_Data",
+    "train_ratio": 0.70,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "stratify_column": "cluster_id",
+    "label_column": "cluster_label",
+    "random_seed": 42
+  }
+}

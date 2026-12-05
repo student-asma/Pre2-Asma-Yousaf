@@ -1,0 +1,123 @@
+{
+  "stage": "Step 2: Data Cleaning",
+  "generated_at_utc": "2026-11-27 17:00:20 UTC",
+  "random_seed": 42,
+  "input_csv": "G:\\news_scraping_project\\Scraper_Data\\scrapped_data.csv",
+  "output_csv": "G:\\news_scraping_project\\Clean_Data\\clean_data.csv",
+  "processing_time_seconds": 511.1,
+  "records_received": 77000,
+  "records_removed": 4507,
+  "valid_records_remaining": 72493,
+  "duplicates_identified": {
+    "total_duplicates_removed": 2641,
+    "exact_or_canonical_url_duplicates": 0,
+    "normalized_title_duplicates": 0,
+    "near_duplicate_content_fingerprints": 2641
+  },
+  "records_with_missing_fields": {
+    "records_with_any_missing_field_received": 0,
+    "missing_fields_by_column_before_cleaning": {
+      "article_id": 0,
+      "Title": 0,
+      "Source": 0,
+      "Origin": 0,
+      "Content": 0,
+      "Time": 0,
+      "Author": 0,
+      "Description": 0,
+      "timezone": 0,
+      "feed_category": 0,
+      "word_count": 0
+    },
+    "missing_fields_imputed_count": 1,
+    "records_removed_due_to_missing_critical_fields": 0,
+    "missing_fields_by_column_after_cleaning": {
+      "article_id": 0,
+      "Title": 0,
+      "Source": 0,
+      "Origin": 0,
+      "Content": 0,
+      "Time": 0,
+      "Author": 0,
+      "Description": 0,
+      "timezone": 0,
+      "feed_category": 0,
+      "word_count": 0
+    }
+  },
+  "removal_breakdown_by_reason": {
+    "insufficient_sentence_structure": 1259,
+    "insufficient_word_count": 149,
+    "unusually_short_or_long_content": 454,
+    "near_duplicate_content": 2641,
+    "corrupted_or_low_alpha_ratio": 1,
+    "non_english_or_encoding_corruption": 3
+  },
+  "cleaning_operations_performed": {
+    "operations_list": [
+      "1. Critical field presence verification (Title, Origin, Content)",
+      "2. Missing value handling and fallback imputation (Author & Description)",
+      "3. Canonical Origin URL validation, redirect blocking, and tracking parameter removal",
+      "4. Multi-level deduplication (Canonical URL, Normalized Title, and 250-char Content Fingerprint)",
+      "5. Unicode NFKC normalization, mojibake encoding repair, and control-character stripping",
+      "6. HTML tag, script/style block, webpage navigation text, and publisher boilerplate removal",
+      "7. Dateline prefix removal to prevent publisher Data Leakage",
+      "8. Date and time parsing and standardization to uniform UTC format (YYYY-MM-DD HH:MM:SS)",
+      "9. Filtering of unusually short, low-sentence, repetitive, non-English, or corrupted articles",
+      "10. Cross-source schema, data type, and word_count consistency verification"
+    ],
+    "operation_impact_counts": {
+      "datetime_standardized_to_utc": 74359,
+      "webpage_boilerplate_or_navigation_removed": 47,
+      "encoding_and_unicode_normalized": 74156,
+      "extremely_long_content_truncated": 314,
+      "missing_or_short_description_reconstructed": 1
+    }
+  },
+  "cleaned_dataset_statistics": {
+    "unique_article_ids": 72493,
+    "unique_origin_urls": 72493,
+    "unique_titles": 72493,
+    "distinct_sources_count": 148,
+    "category_distribution": {
+      "Business_Finance": 10945,
+      "Technology_AI": 10707,
+      "Sports": 10658,
+      "Politics_World": 10450,
+      "Environment_Energy": 10302,
+      "Health_Science": 10222,
+      "Entertainment_Culture": 9209
+    },
+    "top_25_sources": {
+      "CaughtOffside": 9488,
+      "STAT News": 6108,
+      "FreightWaves": 5719,
+      "Electrek": 3661,
+      "Stereogum": 3314,
+      "9to5Mac": 2743,
+      "Android Authority": 2349,
+      "Search Engine Journal Business": 2277,
+      "9to5Google": 2260,
+      "The Diplomat": 2138,
+      "War on the Rocks": 2045,
+      "Balkan Insight": 1912,
+      "CleanTechnica": 1826,
+      "SciTechDaily": 1620,
+      "Consequence": 1371,
+      "ZME Science": 1345,
+      "Wolf Street": 1202,
+      "Middle East Monitor": 1186,
+      "GeekWire": 1047,
+      "Reason": 1043,
+      "SPIN": 924,
+      "Rolling Stone": 921,
+      "Naked Capitalism": 921,
+      "SiliconANGLE": 912,
+      "The Hollywood Reporter": 875
+    },
+    "average_title_length_chars": 71.9,
+    "average_description_length_chars": 237.3,
+    "average_content_length_chars": 4425.5,
+    "average_word_count": 713.7
+  }
+}

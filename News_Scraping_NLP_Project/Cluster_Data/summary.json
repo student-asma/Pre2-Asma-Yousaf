@@ -1,0 +1,2192 @@
+{
+  "stage": "Step 6 & Step 7: Unsupervised Clustering & Google Gemini Cluster Labeling (Notebook)",
+  "generated_at_utc": "2026-12-01 11:51:02 UTC",
+  "random_seed": 42,
+  "input_csv": "G:\\news_scraping_project\\Processed_Data\\processed_data.csv",
+  "output_csv": "G:\\news_scraping_project\\Cluster_Data\\cluster_data.csv",
+  "total_articles_clustered": 59779,
+  "unsupervised_integrity_verification": {
+    "predefined_category_column_dropped_before_clustering": true,
+    "zero_data_leakage_verified": true,
+    "entities_included_in_embeddings": true
+  },
+  "selected_clustering_model": {
+    "algorithm": "KMeans (384-Dim L2-Normalized all-MiniLM-L6-v2 on Title + Summary + Entities)",
+    "n_clusters": 7,
+    "random_state": 42,
+    "evaluation_metrics": {
+      "n_clusters_discovered": 7,
+      "assigned_points_count": 72493,
+      "noise_points_count": 0,
+      "noise_percentage": 0.0,
+      "silhouette_score_cosine": 0.0887,
+      "silhouette_score_euclidean": 0.048,
+      "davies_bouldin_index": 4.2168,
+      "calinski_harabasz_index": 1635.74,
+      "mean_intra_cluster_cosine_similarity": 0.4257,
+      "mean_inter_cluster_centroid_cosine_distance": 0.7194,
+      "min_inter_cluster_centroid_cosine_distance": 0.5014,
+      "max_inter_cluster_centroid_cosine_distance": 0.9542,
+      "cluster_size_distribution": {
+        "cluster_0": 13085,
+        "cluster_1": 7512,
+        "cluster_2": 15618,
+        "cluster_3": 6400,
+        "cluster_4": 12732,
+        "cluster_5": 9448,
+        "cluster_6": 7698
+      },
+      "max_to_min_cluster_size_ratio": 2.44,
+      "algorithm": "KMeans (Centroid-Based)",
+      "k_parameter": 7,
+      "inertia_sse": 59825.14,
+      "fit_time_seconds": 15.2
+    }
+  },
+  "algorithm_and_parameter_comparisons": {
+    "centroid_based_kmeans_parameter_sweep": [
+      {
+        "n_clusters_discovered": 5,
+        "assigned_points_count": 72493,
+        "noise_points_count": 0,
+        "noise_percentage": 0.0,
+        "silhouette_score_cosine": 0.0782,
+        "silhouette_score_euclidean": 0.0423,
+        "davies_bouldin_index": 4.5758,
+        "calinski_harabasz_index": 1887.84,
+        "mean_intra_cluster_cosine_similarity": 0.3991,
+        "mean_inter_cluster_centroid_cosine_distance": 0.7247,
+        "min_inter_cluster_centroid_cosine_distance": 0.4578,
+        "max_inter_cluster_centroid_cosine_distance": 0.9301,
+        "cluster_size_distribution": {
+          "cluster_0": 9978,
+          "cluster_1": 9527,
+          "cluster_2": 23530,
+          "cluster_3": 13893,
+          "cluster_4": 15565
+        },
+        "max_to_min_cluster_size_ratio": 2.47,
+        "algorithm": "KMeans (Centroid-Based)",
+        "k_parameter": 5,
+        "inertia_sse": 61516.77,
+        "fit_time_seconds": 14.86
+      },
+      {
+        "n_clusters_discovered": 6,
+        "assigned_points_count": 72493,
+        "noise_points_count": 0,
+        "noise_percentage": 0.0,
+        "silhouette_score_cosine": 0.0884,
+        "silhouette_score_euclidean": 0.0477,
+        "davies_bouldin_index": 4.3765,
+        "calinski_harabasz_index": 1760.61,
+        "mean_intra_cluster_cosine_similarity": 0.4072,
+        "mean_inter_cluster_centroid_cosine_distance": 0.7262,
+        "min_inter_cluster_centroid_cosine_distance": 0.4586,
+        "max_inter_cluster_centroid_cosine_distance": 0.9418,
+        "cluster_size_distribution": {
+          "cluster_0": 12901,
+          "cluster_1": 13594,
+          "cluster_2": 7865,
+          "cluster_3": 9448,
+          "cluster_4": 12870,
+          "cluster_5": 15815
+        },
+        "max_to_min_cluster_size_ratio": 2.01,
+        "algorithm": "KMeans (Centroid-Based)",
+        "k_parameter": 6,
+        "inertia_sse": 60569.51,
+        "fit_time_seconds": 18.76
+      },
+      {
+        "n_clusters_discovered": 7,
+        "assigned_points_count": 72493,
+        "noise_points_count": 0,
+        "noise_percentage": 0.0,
+        "silhouette_score_cosine": 0.0887,
+        "silhouette_score_euclidean": 0.048,
+        "davies_bouldin_index": 4.2168,
+        "calinski_harabasz_index": 1635.74,
+        "mean_intra_cluster_cosine_similarity": 0.4257,
+        "mean_inter_cluster_centroid_cosine_distance": 0.7194,
+        "min_inter_cluster_centroid_cosine_distance": 0.5014,
+        "max_inter_cluster_centroid_cosine_distance": 0.9542,
+        "cluster_size_distribution": {
+          "cluster_0": 13085,
+          "cluster_1": 7512,
+          "cluster_2": 15618,
+          "cluster_3": 6400,
+          "cluster_4": 12732,
+          "cluster_5": 9448,
+          "cluster_6": 7698
+        },
+        "max_to_min_cluster_size_ratio": 2.44,
+        "algorithm": "KMeans (Centroid-Based)",
+        "k_parameter": 7,
+        "inertia_sse": 59825.14,
+        "fit_time_seconds": 15.2
+      },
+      {
+        "n_clusters_discovered": 8,
+        "assigned_points_count": 72493,
+        "noise_points_count": 0,
+        "noise_percentage": 0.0,
+        "silhouette_score_cosine": 0.0916,
+        "silhouette_score_euclidean": 0.0495,
+        "davies_bouldin_index": 4.2176,
+        "calinski_harabasz_index": 1527.07,
+        "mean_intra_cluster_cosine_similarity": 0.4332,
+        "mean_inter_cluster_centroid_cosine_distance": 0.7113,
+        "min_inter_cluster_centroid_cosine_distance": 0.4168,
+        "max_inter_cluster_centroid_cosine_distance": 0.954,
+        "cluster_size_distribution": {
+          "cluster_0": 13340,
+          "cluster_1": 9438,
+          "cluster_2": 11741,
+          "cluster_3": 6363,
+          "cluster_4": 7784,
+          "cluster_5": 7457,
+          "cluster_6": 7618,
+          "cluster_7": 8752
+        },
+        "max_to_min_cluster_size_ratio": 2.1,
+        "algorithm": "KMeans (Centroid-Based)",
+        "k_parameter": 8,
+        "inertia_sse": 59195.52,
+        "fit_time_seconds": 16.25
+      },
+      {
+        "n_clusters_discovered": 9,
+        "assigned_points_count": 72493,
+        "noise_points_count": 0,
+        "noise_percentage": 0.0,
+        "silhouette_score_cosine": 0.0946,
+        "silhouette_score_euclidean": 0.051,
+        "davies_bouldin_index": 4.4621,
+        "calinski_harabasz_index": 1430.65,
+        "mean_intra_cluster_cosine_similarity": 0.4353,
+        "mean_inter_cluster_centroid_cosine_distance": 0.7141,
+        "min_inter_cluster_centroid_cosine_distance": 0.4226,
+        "max_inter_cluster_centroid_cosine_distance": 0.9516,
+        "cluster_size_distribution": {
+          "cluster_0": 8208,
+          "cluster_1": 8090,
+          "cluster_2": 6062,
+          "cluster_3": 6206,
+          "cluster_4": 11216,
+          "cluster_5": 9519,
+          "cluster_6": 8370,
+          "cluster_7": 7294,
+          "cluster_8": 7528
+        },
+        "max_to_min_cluster_size_ratio": 1.85,
+        "algorithm": "KMeans (Centroid-Based)",
+        "k_parameter": 9,
+        "inertia_sse": 58662.38,
+        "fit_time_seconds": 20.35
+      }
+    ],
+    "centroid_based_minibatch_kmeans_k7": {
+      "n_clusters_discovered": 7,
+      "assigned_points_count": 72493,
+      "noise_points_count": 0,
+      "noise_percentage": 0.0,
+      "silhouette_score_cosine": 0.0886,
+      "silhouette_score_euclidean": 0.0479,
+      "davies_bouldin_index": 4.2438,
+      "calinski_harabasz_index": 1627.54,
+      "mean_intra_cluster_cosine_similarity": 0.4229,
+      "mean_inter_cluster_centroid_cosine_distance": 0.7056,
+      "min_inter_cluster_centroid_cosine_distance": 0.4783,
+      "max_inter_cluster_centroid_cosine_distance": 0.952,
+      "cluster_size_distribution": {
+        "cluster_0": 13933,
+        "cluster_1": 7648,
+        "cluster_2": 7451,
+        "cluster_3": 9421,
+        "cluster_4": 12112,
+        "cluster_5": 7421,
+        "cluster_6": 14507
+      },
+      "max_to_min_cluster_size_ratio": 1.95,
+      "algorithm": "MiniBatchKMeans (Centroid-Based)",
+      "batch_size": 2048,
+      "inertia_sse": 59896.54,
+      "fit_time_seconds": 2.16
+    },
+    "density_based_dbscan_parameter_sweep": [
+      {
+        "n_clusters_discovered": 3,
+        "assigned_points_count": 47,
+        "noise_points_count": 9953,
+        "noise_percentage": 99.53,
+        "silhouette_score_cosine": 0.7353,
+        "silhouette_score_euclidean": 0.4938,
+        "davies_bouldin_index": 0.7777,
+        "calinski_harabasz_index": 47.92,
+        "mean_intra_cluster_cosine_similarity": 0.887,
+        "mean_inter_cluster_centroid_cosine_distance": 0.8882,
+        "min_inter_cluster_centroid_cosine_distance": 0.7839,
+        "max_inter_cluster_centroid_cosine_distance": 0.9755,
+        "cluster_size_distribution": {
+          "cluster_0": 16,
+          "cluster_1": 17,
+          "cluster_2": 14
+        },
+        "max_to_min_cluster_size_ratio": 1.21,
+        "algorithm": "DBSCAN (Density-Based)",
+        "eps": 0.68,
+        "min_samples": 10,
+        "evaluated_sample_size": 10000,
+        "fit_time_seconds": 2.23
+      },
+      {
+        "n_clusters_discovered": 2,
+        "assigned_points_count": 32,
+        "noise_points_count": 9968,
+        "noise_percentage": 99.68,
+        "silhouette_score_cosine": 0.7499,
+        "silhouette_score_euclidean": 0.5086,
+        "davies_bouldin_index": 0.7622,
+        "calinski_harabasz_index": 49.14,
+        "mean_intra_cluster_cosine_similarity": 0.8993,
+        "mean_inter_cluster_centroid_cosine_distance": 0.7835,
+        "min_inter_cluster_centroid_cosine_distance": 0.7835,
+        "max_inter_cluster_centroid_cosine_distance": 0.7835,
+        "cluster_size_distribution": {
+          "cluster_0": 15,
+          "cluster_1": 17
+        },
+        "max_to_min_cluster_size_ratio": 1.13,
+        "algorithm": "DBSCAN (Density-Based)",
+        "eps": 0.68,
+        "min_samples": 15,
+        "evaluated_sample_size": 10000,
+        "fit_time_seconds": 2.23
+      },
+      {
+        "n_clusters_discovered": 0,
+        "noise_points_count": 10000,
+        "noise_percentage": 100.0,
+        "status": "insufficient_clusters_for_internal_metrics",
+        "algorithm": "DBSCAN (Density-Based)",
+        "eps": 0.68,
+        "min_samples": 25,
+        "evaluated_sample_size": 10000,
+        "fit_time_seconds": 2.29
+      },
+      {
+        "n_clusters_discovered": 8,
+        "assigned_points_count": 111,
+        "noise_points_count": 9889,
+        "noise_percentage": 98.89,
+        "silhouette_score_cosine": 0.6012,
+        "silhouette_score_euclidean": 0.3777,
+        "davies_bouldin_index": 1.0433,
+        "calinski_harabasz_index": 30.24,
+        "mean_intra_cluster_cosine_similarity": 0.8619,
+        "mean_inter_cluster_centroid_cosine_distance": 0.8159,
+        "min_inter_cluster_centroid_cosine_distance": 0.4433,
+        "max_inter_cluster_centroid_cosine_distance": 1.0601,
+        "cluster_size_distribution": {
+          "cluster_0": 18,
+          "cluster_1": 19,
+          "cluster_2": 18,
+          "cluster_3": 11,
+          "cluster_4": 12,
+          "cluster_5": 12,
+          "cluster_6": 10,
+          "cluster_7": 11
+        },
+        "max_to_min_cluster_size_ratio": 1.9,
+        "algorithm": "DBSCAN (Density-Based)",
+        "eps": 0.74,
+        "min_samples": 10,
+        "evaluated_sample_size": 10000,
+        "fit_time_seconds": 2.19
+      },
+      {
+        "n_clusters_discovered": 3,
+        "assigned_points_count": 51,
+        "noise_points_count": 9949,
+        "noise_percentage": 99.49,
+        "silhouette_score_cosine": 0.7107,
+        "silhouette_score_euclidean": 0.4722,
+        "davies_bouldin_index": 0.8278,
+        "calinski_harabasz_index": 46.27,
+        "mean_intra_cluster_cosine_similarity": 0.8752,
+        "mean_inter_cluster_centroid_cosine_distance": 0.8914,
+        "min_inter_cluster_centroid_cosine_distance": 0.7778,
+        "max_inter_cluster_centroid_cosine_distance": 0.9822,
+        "cluster_size_distribution": {
+          "cluster_0": 17,
+          "cluster_1": 19,
+          "cluster_2": 15
+        },
+        "max_to_min_cluster_size_ratio": 1.27,
+        "algorithm": "DBSCAN (Density-Based)",
+        "eps": 0.74,
+        "min_samples": 15,
+        "evaluated_sample_size": 10000,
+        "fit_time_seconds": 2.6
+      },
+      {
+        "n_clusters_discovered": 0,
+        "noise_points_count": 10000,
+        "noise_percentage": 100.0,
+        "status": "insufficient_clusters_for_internal_metrics",
+        "algorithm": "DBSCAN (Density-Based)",
+        "eps": 0.74,
+        "min_samples": 25,
+        "evaluated_sample_size": 10000,
+        "fit_time_seconds": 2.49
+      },
+      {
+        "n_clusters_discovered": 22,
+        "assigned_points_count": 586,
+        "noise_points_count": 9414,
+        "noise_percentage": 94.14,
+        "silhouette_score_cosine": 0.2617,
+        "silhouette_score_euclidean": 0.1559,
+        "davies_bouldin_index": 1.7258,
+        "calinski_harabasz_index": 28.86,
+        "mean_intra_cluster_cosine_similarity": 0.8061,
+        "mean_inter_cluster_centroid_cosine_distance": 0.8422,
+        "min_inter_cluster_centroid_cosine_distance": 0.1843,
+        "max_inter_cluster_centroid_cosine_distance": 1.0598,
+        "cluster_size_distribution": {
+          "cluster_0": 43,
+          "cluster_1": 41,
+          "cluster_2": 24,
+          "cluster_3": 184,
+          "cluster_4": 22,
+          "cluster_5": 25,
+          "cluster_6": 12,
+          "cluster_7": 26,
+          "cluster_8": 15,
+          "cluster_9": 14,
+          "cluster_10": 10,
+          "cluster_11": 21,
+          "cluster_12": 16,
+          "cluster_13": 30,
+          "cluster_14": 11,
+          "cluster_15": 18,
+          "cluster_16": 17,
+          "cluster_17": 7,
+          "cluster_18": 18,
+          "cluster_19": 10,
+          "cluster_20": 12,
+          "cluster_21": 10
+        },
+        "max_to_min_cluster_size_ratio": 26.29,
+        "algorithm": "DBSCAN (Density-Based)",
+        "eps": 0.8,
+        "min_samples": 10,
+        "evaluated_sample_size": 10000,
+        "fit_time_seconds": 2.21
+      },
+      {
+        "n_clusters_discovered": 13,
+        "assigned_points_count": 271,
+        "noise_points_count": 9729,
+        "noise_percentage": 97.29,
+        "silhouette_score_cosine": 0.3507,
+        "silhouette_score_euclidean": 0.2061,
+        "davies_bouldin_index": 1.8052,
+        "calinski_harabasz_index": 28.96,
+        "mean_intra_cluster_cosine_similarity": 0.8116,
+        "mean_inter_cluster_centroid_cosine_distance": 0.7637,
+        "min_inter_cluster_centroid_cosine_distance": 0.1835,
+        "max_inter_cluster_centroid_cosine_distance": 1.0548,
+        "cluster_size_distribution": {
+          "cluster_0": 21,
+          "cluster_1": 23,
+          "cluster_2": 25,
+          "cluster_3": 29,
+          "cluster_4": 18,
+          "cluster_5": 25,
+          "cluster_6": 16,
+          "cluster_7": 15,
+          "cluster_8": 26,
+          "cluster_9": 15,
+          "cluster_10": 19,
+          "cluster_11": 23,
+          "cluster_12": 16
+        },
+        "max_to_min_cluster_size_ratio": 1.93,
+        "algorithm": "DBSCAN (Density-Based)",
+        "eps": 0.8,
+        "min_samples": 15,
+        "evaluated_sample_size": 10000,
+        "fit_time_seconds": 2.28
+      },
+      {
+        "n_clusters_discovered": 0,
+        "noise_points_count": 10000,
+        "noise_percentage": 100.0,
+        "status": "insufficient_clusters_for_internal_metrics",
+        "algorithm": "DBSCAN (Density-Based)",
+        "eps": 0.8,
+        "min_samples": 25,
+        "evaluated_sample_size": 10000,
+        "fit_time_seconds": 2.95
+      }
+    ]
+  },
+  "uncertainty_and_outlier_handling": {
+    "confidence_measure": "Cosine Similarity between L2-normalized 384-dim all-MiniLM-L6-v2 article embedding and assigned cluster centroid",
+    "core_confidence_threshold": 0.3,
+    "high_confidence_core_articles_count": 56161,
+    "high_confidence_core_percentage": 77.47,
+    "low_confidence_boundary_articles_count": 16332,
+    "low_confidence_boundary_percentage": 22.53,
+    "mean_assignment_confidence": 0.4074,
+    "mean_top1_vs_top2_cluster_margin": 0.1944,
+    "handling_strategy": "Articles with centroid cosine similarity >= 0.30 are flagged as 'core_member'; articles below 0.30 (multi-topic or peripheral stories) are assigned to their maximum-similarity semantic centroid and flagged as 'boundary_member' in cluster_status so downstream sampling (Step 7 Cluster Labeling) draws strictly from high-confidence core members."
+  },
+  "discovered_clusters_manual_inspection_profiles": {
+    "cluster_0": {
+      "cluster_id": 0,
+      "cluster_size": 13085,
+      "percentage_of_dataset": 18.05,
+      "mean_intra_cluster_cosine_similarity": 0.2695,
+      "min_member_cosine_similarity": -0.1468,
+      "max_member_cosine_similarity": 0.5887,
+      "top_distinctive_keywords": [
+        "album",
+        "band",
+        "release",
+        "music",
+        "titled",
+        "film",
+        "track",
+        "single",
+        "released",
+        "announced",
+        "tour",
+        "song",
+        "upcoming",
+        "project",
+        "rock"
+      ],
+      "representative_articles_sample": [
+        {
+          "article_id": "ART_AC06E4489A64",
+          "Title": "Remi Wolf Announces 2027 Tour, Releases New Album Mud: Stream",
+          "Summary": "Remi Wolf has released her third album, Mud, and announced a 23-date North American tour for 2027. The album explores themes of sobriety, toxic relationships, and personal growth. The project was created in collaboration with producers Jared Solomon, Jack DeMeo, and Jam.",
+          "Source": "Consequence",
+          "cosine_similarity_to_centroid": 0.5887
+        },
+        {
+          "article_id": "ART_0B23195F2266",
+          "Title": "Sleep Announce New Lineup, Share First Post-Matt Pike Song And 2026 Tour Dates",
+          "Summary": "The doom metal band Sleep has announced a new lineup that excludes longtime guitarist Matt Pike. Al Cisneros remains the only returning member in the group. The band has also shared their first post-Pike song and announced tour dates for 2026.",
+          "Source": "Stereogum",
+          "cosine_similarity_to_centroid": 0.5886
+        },
+        {
+          "article_id": "ART_F4DEA45BE9B7",
+          "Title": "The 40 Best New Artists Of 2026",
+          "Summary": "Stereogum has released its annual list of the 40 Best New Artists for 2026. Published every autumn since 2010, the unranked, alphabetical list highlights young and developing musicians who made significant strides over the past year. The selection showcases diverse emerging talent across the music landscape.",
+          "Source": "Stereogum",
+          "cosine_similarity_to_centroid": 0.561
+        },
+        {
+          "article_id": "ART_7EFF6440C577",
+          "Title": "Hum Bring Live Debuts To Reunion Show At Slide Away 2026",
+          "Summary": "Shoegaze festival Slide Away 2026 commenced at the Brooklyn Paramount with a major reunion performance by Hum, marking their first live show since 2019. Playing their first gig since the 2021 passing of drummer Bryan St. Pere, and with Jason Gerken on the kit, the band delivered live debuts for tracks like \"Waves,\" \"Step Into You,\" and \"Shapeshifter.\" The milestone set celebrated the enduring legacy of the influential band.",
+          "Source": "Stereogum",
+          "cosine_similarity_to_centroid": 0.5601
+        },
+        {
+          "article_id": "ART_A0ADB80C1C73",
+          "Title": "Converge Announce Saddest Day 2026 Lineup With Chat Pile, Cave In, Baroness, More",
+          "Summary": "Metalcore veterans Converge have announced the lineup for the second annual Saddest Day festival in their hometown of Boston. The festival, named after a track from their 1995 album Petitioning The Empty Sky, features a heavy-hitting bill including Chat Pile, Cave In, and Baroness. The event adds to a busy 2026 schedule for the band, which has already released two albums this year.",
+          "Source": "Stereogum",
+          "cosine_similarity_to_centroid": 0.5589
+        },
+        {
+          "article_id": "ART_C382A4A5F7C3",
+          "Title": "Held Announce New EP Star Falling: Hear \"Standby\"",
+          "Summary": "Oakland musician Daniel Phounsavan has announced a new EP titled Star Falling for his long-running solo project Held, sharing the lead single \"Standby.\" Operating as the project's sole permanent member, Phounsavan revives Held after a seven-year hiatus following previous releases in 2016 and 2019. The release contributes to the ongoing underground heavy shoegaze revival influenced by Deftones and Hum.",
+          "Source": "Stereogum",
+          "cosine_similarity_to_centroid": 0.5553
+        },
+        {
+          "article_id": "ART_9B05B058F4CB",
+          "Title": "Name Three Songs",
+          "Summary": "Winter has joined the Stereogum VJ roster, bringing a background in broadcast journalism and her dream pop project Winter to the role. She recently reported from the Kilby Block Party in Salt Lake City, interviewing fans and musicians. The engagement highlights the platform's music culture coverage.",
+          "Source": "Stereogum",
+          "cosine_similarity_to_centroid": 0.5538
+        },
+        {
+          "article_id": "ART_959CF8A4A707",
+          "Title": "U2, Leon Thomas, 2Hollis, and All the Songs You Need to Know This Week",
+          "Summary": "The weekly music roundup highlights major new releases, including a live favorite from U2's upcoming material, a slow-burn R&B track by Leon Thomas, and a standout from 2hollis's latest LP. Additional new music features contributions from Snoh Aalegra, Offset, Emma Ogier, Armand Hammer, and the Shane team. The curated playlist showcases the best tracks across various genres for the week.",
+          "Source": "Rolling Stone",
+          "cosine_similarity_to_centroid": 0.5515
+        },
+        {
+          "article_id": "ART_7639A4916C43",
+          "Title": "What's Going on With Katseye?",
+          "Summary": "The group Katseye has faced several setbacks in 2026, including the ongoing nine-month hiatus of member Manon Bannerman. Despite a strong start with a Grammy performance and a Coachella debut, the group has been down to five members for much of the year. Bannerman's break is intended to focus on her health and wellbeing.",
+          "Source": "Rolling Stone",
+          "cosine_similarity_to_centroid": 0.5482
+        },
+        {
+          "article_id": "ART_1073498EA4DA",
+          "Title": "Osees Surprise-Release New Album Off Course",
+          "Summary": "John Dwyer continues his prolific output with the surprise release of a new Osees album titled *Off Course*. This follows a busy year for the musician, who has already launched the side project Heathen Axe and released a solo album under the name Damaged Bug. The release reinforces Dwyer's reputation for constant musical production.",
+          "Source": "Stereogum",
+          "cosine_similarity_to_centroid": 0.5451
+        },
+        {
+          "article_id": "ART_7DE049E00F8E",
+          "Title": "R.E.M. Appends Live LP To 'Reveal' 25th Bday Edition",
+          "Summary": "R.E.M. has announced a 25th-anniversary deluxe edition of their 2001 album *Reveal*. The expanded release includes *The Black Sessions Revealed*, featuring a previously unreleased 17-song live performance recorded in Paris.",
+          "Source": "SPIN",
+          "cosine_similarity_to_centroid": 0.5441
+        },
+        {
+          "article_id": "ART_A2E4141EFF6F",
+          "Title": "5 Albums I Can't Live Without: Kate Nash",
+          "Summary": "Kate Nash shared her musical preferences, current relocation plans, and excitement for upcoming performances. The artist is preparing to play at Wembley Arena with Jamie T in December. She also highlighted her diverse listening habits, ranging from Irish traditional music to new releases.",
+          "Source": "SPIN",
+          "cosine_similarity_to_centroid": 0.4309
+        },
+        {
+          "article_id": "ART_EA6A5494511D",
+          "Title": "New Order's Morris, Gilbert Not Touring For 'Foreseeable Future'",
+          "Summary": "New Order announced that founding drummer Stephen Morris and keyboardist Gillian Gilbert will not tour for the foreseeable future. The married couple is unable to perform at upcoming international dates due to unspecified personal reasons. The band's scheduled appearance at Chile's Fauna Primavera festival prompted the announcement.",
+          "Source": "SPIN",
+          "cosine_similarity_to_centroid": 0.3939
+        },
+        {
+          "article_id": "ART_1C0A8B4354B7",
+          "Title": "Watch Harry Styles Waltz Through a Love Gone Awry in 'Coming Up Roses' Video",
+          "Summary": "Harry Styles released a music video for his latest single, \"Coming Up Roses,\" from his album \"Kiss All the Time. Disco, Occasionally.\" The track explores the fleeting nature of romantic relationships without delivering moral lectures. In the visual, Styles guides fans through a graceful waltz that blends hopeful and hopeless romance.",
+          "Source": "Rolling Stone",
+          "cosine_similarity_to_centroid": 0.3634
+        },
+        {
+          "article_id": "ART_EDDCBE01CA12",
+          "Title": "Snoop Dogg Teams Up With Feid for Thanksgiving Single 'Gracias x Todo'",
+          "Summary": "Snoop Dogg and Feid collaborated on a new gratitude-themed Thanksgiving single titled \"Gracias x Todo.\" The track celebrates perseverance, life's journey, and family appreciation, building on a preview performed at the Latin Grammy Awards. The accompanying music video highlights personal moments and family figures who shaped Feid's life.",
+          "Source": "Rolling Stone",
+          "cosine_similarity_to_centroid": 0.3337
+        }
+      ],
+      "assigned_cluster_label": "Music & Album Releases",
+      "llm_common_topic_description": "Coverage focusing on new music releases, album announcements, concert tours, and updates from bands and artists across various genres.",
+      "llm_identified_subtopics": [
+        "New Album Releases",
+        "Tour Announcements",
+        "Band Updates & Lineups"
+      ],
+      "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+    },
+    "cluster_1": {
+      "cluster_id": 1,
+      "cluster_size": 7512,
+      "percentage_of_dataset": 10.36,
+      "mean_intra_cluster_cosine_similarity": 0.4481,
+      "min_member_cosine_similarity": 0.1552,
+      "max_member_cosine_similarity": 0.7236,
+      "top_distinctive_keywords": [
+        "apple",
+        "google",
+        "android",
+        "users",
+        "app",
+        "iphone",
+        "pro",
+        "pixel",
+        "device",
+        "samsung",
+        "update",
+        "galaxy",
+        "features",
+        "feature",
+        "price"
+      ],
+      "representative_articles_sample": [
+        {
+          "article_id": "ART_1408FEB33FC0",
+          "Title": "Apple's big Home product overhaul leaked in new report",
+          "Summary": "A new report details an upcoming overhaul of Apple's home product lineup. Expected releases include a new Apple TV, HomePod, and other smart home devices. These products are rumored to be unveiled alongside the iPhone 18 Pro and new Apple Watch models in the coming weeks.",
+          "Source": "9to5Mac",
+          "cosine_similarity_to_centroid": 0.7236
+        },
+        {
+          "article_id": "ART_CDA554ED9F03",
+          "Title": "Mid-week Android app deals and freebies: Last Day, Siralim, Ninja Hero Cats, Lovecraft's Untold Stories, more",
+          "Summary": "Mid-week deals include discounts on the new Google Pixel Buds Pro 2 and various Copilot+ PCs. Best Buy's 60th Anniversary sale continues to offer price drops on Chromebooks and other electronics. Additionally, several Android games are currently available at reduced prices.",
+          "Source": "9to5Google",
+          "cosine_similarity_to_centroid": 0.7109
+        },
+        {
+          "article_id": "ART_340607EF4D93",
+          "Title": "Monday's Android app deals and freebies: Absolum, Death Worm, Minabo, more",
+          "Summary": "Current promotions include the launch of the Samsung Galaxy SmartTag 3 and discounts on the Google Home Speaker, alongside various Google Play app deals. Prominent hardware promotions feature the Galaxy Z Fold 8 at $300 off with a complimentary set of Galaxy Buds On. Additionally, early price cuts are available for the new Google Fitbit Edge.",
+          "Source": "9to5Google",
+          "cosine_similarity_to_centroid": 0.7097
+        },
+        {
+          "article_id": "ART_7E2D8D254C3A",
+          "Title": "Monday's Android app deals and freebies: LIMBO, Super Dark Deception, WINCH IT OUT, Box Head, more",
+          "Summary": "A new selection of Android app and game discounts is now available alongside ongoing summer tech sales. Shoppers can find deep price cuts on items like Lenovo Chromebooks, Pixel Watch 4 LTE models, and Galaxy tablets during current retail promotions. These deals provide substantial savings on popular mobile software and mobile computing hardware.",
+          "Source": "9to5Google",
+          "cosine_similarity_to_centroid": 0.7081
+        },
+        {
+          "article_id": "ART_9010DFA44067",
+          "Title": "The Pixel 11 will be a perfect storm of bad timing",
+          "Summary": "Tech publications are analyzing the upcoming Pixel 11 launch, noting that leaks have revealed nearly all device specifications ahead of the official event. Commentators suggest that the timing of the release faces challenges within the current smartphone market landscape. Newsletters are providing subscribers with comprehensive weekly roundups of these hardware developments.",
+          "Source": "9to5Google",
+          "cosine_similarity_to_centroid": 0.7078
+        },
+        {
+          "article_id": "ART_F1F66D87183B",
+          "Title": "Pixelated 124: Is it time for a Nest Hub comeback?",
+          "Summary": "Episode 124 of the Pixelated podcast discusses Motorola's return to the North American flagship market with the $1,600 Signature 27. The hosts examine whether high component costs will doom the non-foldable device and discuss Google's absence in the modern smart display market. Additionally, they review Apple's upcoming HomeView smart display and ponder what a 2027 Google competitor might look like.",
+          "Source": "9to5Google",
+          "cosine_similarity_to_centroid": 0.7049
+        },
+        {
+          "article_id": "ART_093A2BCA8E5F",
+          "Title": "Deals: S26 Ultra + Buds 4 Pro at $325 off, Galaxy Z Fold 7 at up to $819 off, Pixel Watch 4, Fitbit Air FREE credit, more",
+          "Summary": "Current retail sales feature pre-order bundles for the Google Fitbit Air alongside price cuts on Samsung Galaxy devices. Amazon has discounted the Pixel 10 lineup and Fitbit Air hardware, while Samsung is offering bundled savings on the S26 Ultra and Galaxy Buds 4 Pro. These limited-time promotions provide various discounts across mobile ecosystems.",
+          "Source": "9to5Google",
+          "cosine_similarity_to_centroid": 0.702
+        },
+        {
+          "article_id": "ART_57E623D11602",
+          "Title": "Apple has five products launching this fall that we've waited a long time for",
+          "Summary": "Apple is preparing to launch several long-awaited products this fall, including five items that have been in development for years. Most notably, rumors suggest the company will finally introduce its first foldable smartphone, the iPhone Ultra. This release follows years of competing foldable devices entering the global market.",
+          "Source": "9to5Mac",
+          "cosine_similarity_to_centroid": 0.6999
+        },
+        {
+          "article_id": "ART_1EB4FF1BFFFC",
+          "Title": "Apple Stores preparing 'significant' changes for new Home product launches: report",
+          "Summary": "According to Bloomberg's Mark Gurman, Apple retail stores are preparing for significant layout changes ahead of upcoming Home product launches. The fall hardware lineup is anticipated to include a refreshed HomePod mini and a new Apple TV 4K. Retail modifications suggest a third, more substantial smart home device may also be introduced.",
+          "Source": "9to5Mac",
+          "cosine_similarity_to_centroid": 0.6993
+        },
+        {
+          "article_id": "ART_654D0E64ACC6",
+          "Title": "Pixel 11 Pro vs. iPhone 17 Pro: Can a re-run contend with a re-do",
+          "Summary": "The Pixel 11 Pro is being compared to the iPhone 17 Pro to evaluate how Google's 2026 flagship performs against Apple's 2025 model. As the market leader in the premium segment, Google's latest device serves as a benchmark for current smartphone standards. The comparison examines whether the Pixel can effectively compete with Apple's established hardware.",
+          "Source": "9to5Google",
+          "cosine_similarity_to_centroid": 0.6986
+        },
+        {
+          "article_id": "ART_FBC9BA796202",
+          "Title": "I've used the Pixel 11 Pro XL and iPhone 18 Pro Max, and Apple's ecosystem isn't enough anymore",
+          "Summary": "Apple's closed ecosystem is no longer a deterrent for consumers choosing between competing flagship smartphones. Google's recent hardware and software improvements have made Pixel devices formidable alternatives to iPhones. Users increasingly evaluate these premium smartphones on their individual merits rather than ecosystem lock-in.",
+          "Source": "Android Authority",
+          "cosine_similarity_to_centroid": 0.6934
+        },
+        {
+          "article_id": "ART_78C60F3058B2",
+          "Title": "After months of waiting, you can finally buy a Pixel Tag",
+          "Summary": "Google's Pixel Tag is finally available for purchase at $29 individually or $99 for a four-pack. First unveiled in August, the tracker utilizes the Find Hub network and features an IP67 rating. It offers precision finding capabilities powered by UWB and Bluetooth Channel Sounding. The release provides Android users with a dedicated tracking accessory.",
+          "Source": "Android Authority",
+          "cosine_similarity_to_centroid": 0.5875
+        },
+        {
+          "article_id": "ART_2438A1A704F5",
+          "Title": "Android 17 QPR3 Beta 2 opens the floodgate on fixes",
+          "Summary": "Google has released Android 17 QPR3 Beta 2 for Pixel 6a and newer devices to address multiple system stability bugs. This build arrives shortly after the rollout of QPR2 Beta 7.1 earlier in the month. The testing community continues evaluating these frequent updates ahead of future software releases.",
+          "Source": "Android Authority",
+          "cosine_similarity_to_centroid": 0.5465
+        },
+        {
+          "article_id": "ART_31486A5250E1",
+          "Title": "Apple weekend deals: AirPods Pro 3 25% off, MacBook Neo, Apple gift cards, iPhone Air, Apple TV, more",
+          "Summary": "Weekend tech promotions feature 25% off AirPods Pro 3, $100 off AirPods Max, and price cuts on M5 MacBook Pro models. Shoppers can also find discounts on Apple gift cards, Apple Watch Ultra 3, and unlocked iPhone Air models. These deals provide savings across a variety of hardware items ahead of upcoming product launches.",
+          "Source": "9to5Mac",
+          "cosine_similarity_to_centroid": 0.5161
+        },
+        {
+          "article_id": "ART_2DEF8331BB98",
+          "Title": "Beeper adds Line integration, sticker packs on Android, better iMessage support",
+          "Summary": "Beeper has rolled out a major software update introducing Line messaging support, new sticker packs on Android, and improved iMessage integration. The release features eight distinct updates aimed at expanding the platform's multi-messenger capabilities. Users can access these additions immediately by downloading the latest version of the application. This update reinforces Beeper's position as a versatile hub for consolidating various chat services.",
+          "Source": "9to5Google",
+          "cosine_similarity_to_centroid": 0.4905
+        }
+      ],
+      "assigned_cluster_label": "Mobile Devices & Apps",
+      "llm_common_topic_description": "Coverage of smartphones, operating systems, mobile applications, and consumer electronics from major tech ecosystems like Apple and Android.",
+      "llm_identified_subtopics": [
+        "Smartphones and Wearables",
+        "Operating Systems and Updates",
+        "App Deals and Software"
+      ],
+      "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+    },
+    "cluster_2": {
+      "cluster_id": 2,
+      "cluster_size": 15618,
+      "percentage_of_dataset": 21.54,
+      "mean_intra_cluster_cosine_similarity": 0.3935,
+      "min_member_cosine_similarity": 0.0726,
+      "max_member_cosine_similarity": 0.6899,
+      "top_distinctive_keywords": [
+        "electric",
+        "energy",
+        "market",
+        "solar",
+        "vehicle",
+        "company",
+        "freight",
+        "tesla",
+        "ev",
+        "power",
+        "battery",
+        "storage",
+        "industry",
+        "vehicles",
+        "million"
+      ],
+      "representative_articles_sample": [
+        {
+          "article_id": "ART_2F92CE915FB3",
+          "Title": "Electrification of Commercial Vehicles Continues at Faster Pace at IAA Transportation 2026",
+          "Summary": "The IAA Transportation 2026 conference in Hanover, Germany, opened with a strong emphasis on electric trucks and hydrogen fuel technologies. Despite early press day adjustments, the event floor showcased a rapidly expanding market for commercial vehicle electrification. Analysts highlighted growing industry momentum toward zero-emission logistics and alternative propulsion systems. Commercial manufacturers are increasingly prioritizing sustainable solutions to meet stringent global emissions regulations.",
+          "Source": "CleanTechnica",
+          "cosine_similarity_to_centroid": 0.6899
+        },
+        {
+          "article_id": "ART_38752B732270",
+          "Title": "Disappearing US government support for EVs? Panel at WEX sees technology moving ahead anyway",
+          "Summary": "ID|Industry leaders at a WEX-sponsored fleet forum observed that electric vehicle technology is continuing to advance rapidly despite the rollbacks of federal subsidies. Although the U.S. government has eliminated various incentives, including the $7,500 consumer tax credit for new EVs, fleet electrification momentum persists. Technological advancements and market demand are driving commercial transportation toward electric mobility regardless of shifting public policy support.",
+          "Source": "FreightWaves",
+          "cosine_similarity_to_centroid": 0.6802
+        },
+        {
+          "article_id": "ART_9A2EE9588180",
+          "Title": "Tesla's Deliveries in 2023 Jump 38% YoY, Rivian's 146%, while Ford & GM Are Tangled Up in Anti-EV Revolts by their Dealers",
+          "Summary": "Tesla reported a 38% year-over-year increase in global vehicle deliveries for 2023, reaching a record 1.81 million units. In contrast, traditional automakers like Ford and GM are facing challenges with dealer resistance to electric vehicle transitions. Tesla continues to lead in EV delivery growth despite criticism regarding its reporting transparency.",
+          "Source": "Wolf Street",
+          "cosine_similarity_to_centroid": 0.6789
+        },
+        {
+          "article_id": "ART_09FC6AE44B7B",
+          "Title": "Survey Sunday: what will it take for fleets to realize electric works - TODAY?",
+          "Summary": "An Electrek reader survey involving 1,700 responses gathered insights on what is required to convince EV-resistant fleet operators that electric commercial vehicles are viable today. The weekly poll highlighted industry perspectives on overcoming operational skepticism and adoption hurdles in the logistics sector. Results reflect ongoing discussions regarding total cost of ownership and charging reliability for fleets.",
+          "Source": "Electrek",
+          "cosine_similarity_to_centroid": 0.6784
+        },
+        {
+          "article_id": "ART_CDDEB1B12D7D",
+          "Title": "BYD cuts EV prices (again) with new 0% interest offer and daily payments for less than $5",
+          "Summary": "BYD has launched a New Year promotion featuring 0% interest for three years and daily payments under $5 following a fifth consecutive month of declining sales in January. Despite surpassing Tesla as the world's leading EV maker in 2025, the company has faced a slowdown in its domestic Chinese market. Globally, BYD reported strong deliveries of nearly 300,000 new energy vehicles last month.",
+          "Source": "Electrek",
+          "cosine_similarity_to_centroid": 0.6673
+        },
+        {
+          "article_id": "ART_8A57BDA42BD3",
+          "Title": "'The more locally we produce, the better': EVLO on US market, tariffs impacts on BESS",
+          "Summary": "EVLO Energy Storage highlights key differences between the US and Canadian storage markets as regional electricity demand continues to grow. The Hydro-Québec subsidiary emphasizes the strategic advantage of localized manufacturing in mitigating tariff impacts on battery components. EVLO continues to supply complete, large-scale BESS solutions to meet evolving grid requirements.",
+          "Source": "Energy Storage News",
+          "cosine_similarity_to_centroid": 0.6604
+        },
+        {
+          "article_id": "ART_CA52BF95DD66",
+          "Title": "The Needle Is Beginning To Move On EVs, But Not Necessarily Because Of Fuel Prices",
+          "Summary": "A new report, the \"HERE-SBD EV Index 2026,\" suggests that rising consumer confidence is driving a potential comeback for EV sales in the US. Despite recent fluctuations in gas prices, the study indicates that consumer sentiment is a primary factor in the market's recovery. The findings offer a new perspective on the drivers of electric vehicle adoption.",
+          "Source": "CleanTechnica",
+          "cosine_similarity_to_centroid": 0.6593
+        },
+        {
+          "article_id": "ART_BE6F71527597",
+          "Title": "This fleet is going electric, and sharing their real-world results (and savings) online",
+          "Summary": "A small commercial fleet has begun publicly sharing its real-world electric vehicle transition data and operational savings on Reddit. While numerous formal studies analyze commercial fleet electrification, firsthand accounts from operators remain relatively rare. The shared data provides practical insights into the financial and operational realities of switching to electric commercial vehicles. Such transparent reporting helps inform other businesses considering similar fleet electrification efforts.",
+          "Source": "Electrek",
+          "cosine_similarity_to_centroid": 0.6584
+        },
+        {
+          "article_id": "ART_5D582CBFEF75",
+          "Title": "Electric Trucks In Play As New, Trump-Endorsed Lithium-Ion Battery Factory Takes Shape",
+          "Summary": "A new 3 gigawatt-hour lithium-ion battery manufacturing facility is being developed in North Carolina with backing from a $100 million US Department of Energy grant. The factory will boost domestic production of energy storage systems essential for powering electric vehicles and stabilizing renewable grids. Despite past political friction, the project reinforces the growth of the US-made battery supply chain.",
+          "Source": "CleanTechnica",
+          "cosine_similarity_to_centroid": 0.6576
+        },
+        {
+          "article_id": "ART_953F86FDC604",
+          "Title": "Report shows progress towards even cleaner EV supply chains, Tesla leads",
+          "Summary": "A report by a coalition of environmental and social advocacy groups indicates ongoing progress in establishing sustainable supply chains across the electric vehicle industry. Tesla led the overall rankings, while Chinese automotive brands demonstrated the fastest year-over-year improvements.",
+          "Source": "Electrek",
+          "cosine_similarity_to_centroid": 0.6566
+        },
+        {
+          "article_id": "ART_767AEA90B679",
+          "Title": "Harbinger raises $240M to expand EV platform beyond trucks",
+          "Summary": "Harbinger has raised $240 million in Series D funding to expand its electric vehicle platform into energy storage and defense. The company, which has raised over $650 million since 2021, is currently fulfilling a 2,000-truck order for FedEx. Strategic investors include FedEx and THOR Industries.",
+          "Source": "FreightWaves",
+          "cosine_similarity_to_centroid": 0.6564
+        },
+        {
+          "article_id": "ART_D1585BAD201F",
+          "Title": "Li-ion BESS: Look-back and lessons for the future",
+          "Summary": "The lithium-ion battery storage industry has experienced two years of price volatility and supply chain complexities. Experts suggest that market winners will be those best prepared to navigate these rapid changes. A recent analysis highlights the lessons learned from this period and the outlook for future storage deployments.",
+          "Source": "Energy Storage News",
+          "cosine_similarity_to_centroid": 0.5187
+        },
+        {
+          "article_id": "ART_FF3608A577C6",
+          "Title": "Tesla Reportedly Cutting Production In China In January - Not Clear Why",
+          "Summary": "Tesla is reportedly planning to halt vehicle production at its Chinese manufacturing facility for nearly a month in January 2027, though reasons for the shutdown remain unclear. Sales for Tesla in China declined by 9% during the first half of the year, according to recent market reports. Despite these sales drops, the specific motivations for the extended factory pause have not been officially detailed.",
+          "Source": "CleanTechnica",
+          "cosine_similarity_to_centroid": 0.4818
+        },
+        {
+          "article_id": "ART_840F8A85E4FF",
+          "Title": "VinFast Debuts Electric Scooter Lineup and Battery-Swapping Network in the Philippines",
+          "Summary": "VinFast Debuts Electric Scooter Lineup and Battery-Swapping Network in the Philippines :: Vietnamese electric vehicle manufacturer VinFast has officially introduced its electric two-wheeler division to the Philippines to target urban congestion and promote decarbonization. The company plans to deploy a retail network alongside 30,000 battery-swapping exchange hubs across the country. This rollout marks a significant expansion of VinFast's footprint in Southeast Asia.",
+          "Source": "CleanTechnica",
+          "cosine_similarity_to_centroid": 0.4553
+        },
+        {
+          "article_id": "ART_6EDB4B596A9D",
+          "Title": "Geely TT launches at $19,100 - half the price of a Tesla",
+          "Summary": "Geely has launched its TT electric sport sedan in China with a starting price of approximately $19,100. The vehicle features 800-volt fast charging and standard LiDAR across all trim levels. With a 640-kilometer range, the sedan undercuts comparable Tesla models significantly in price.",
+          "Source": "Electrek",
+          "cosine_similarity_to_centroid": 0.4307
+        }
+      ],
+      "assigned_cluster_label": "Clean Energy & Electric Vehicles",
+      "llm_common_topic_description": "Coverage of the electric vehicle market, commercial fleet electrification, battery storage technology, and sustainable energy developments.",
+      "llm_identified_subtopics": [
+        "Electric Vehicles & Fleets",
+        "Battery Storage & Supply Chain",
+        "Automotive Industry & Market Trends"
+      ],
+      "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+    },
+    "cluster_3": {
+      "cluster_id": 3,
+      "cluster_size": 6400,
+      "percentage_of_dataset": 8.83,
+      "mean_intra_cluster_cosine_similarity": 0.4996,
+      "min_member_cosine_similarity": 0.18,
+      "max_member_cosine_similarity": 0.7737,
+      "top_distinctive_keywords": [
+        "ai",
+        "search",
+        "google",
+        "sejournal",
+        "intelligence",
+        "artificial",
+        "artificial intelligence",
+        "data",
+        "agents",
+        "content",
+        "tools",
+        "seo",
+        "company",
+        "platform",
+        "ai agents"
+      ],
+      "representative_articles_sample": [
+        {
+          "article_id": "ART_3B3FD2EE3FE0",
+          "Title": "Google Disputes AI Threat To Search While Industry Insiders Predict Mass Job Losses via @sejournal, @gregjarboe",
+          "Summary": "Alphabet CEO Sundar Pichai highlighted robust Google Cloud growth and increasing AI Search engagement during an investor earnings call. However, industry insiders concurrently voiced concerns regarding potential job displacement and the broader societal impacts of rapid artificial intelligence adoption. The contrasting viewpoints reflect ongoing debates over automation in the technology sector.",
+          "Source": "Search Engine Journal Business",
+          "cosine_similarity_to_centroid": 0.7737
+        },
+        {
+          "article_id": "ART_AEC5EED74A3F",
+          "Title": "5 AI Search Findings Every Enterprise Marketer Needs to Know",
+          "Summary": "5 AI Search Findings Every Enterprise Marketer Needs to Know|A sponsored study by Branch surveyed 300 enterprise marketing executives to understand perspectives on the rapid growth of artificial intelligence search. The findings address key industry questions regarding whether AI search is replacing traditional search engine optimization and how to allocate marketing budgets. Marketers are also seeking clarity on attribution models comparing platforms like ChatGPT to traditional search overviews. The survey highlights the challenges marketing professionals face in keeping pace with rapid technological advancements.",
+          "Source": "Search Engine Journal Business",
+          "cosine_similarity_to_centroid": 0.7591
+        },
+        {
+          "article_id": "ART_CAF613AB573F",
+          "Title": "How To Build AI Visibility In 90 Days via @sejournal, @hethr_campbell",
+          "Summary": "Marketing leaders are developing new frameworks to maintain visibility as AI search platforms become primary discovery channels. Platforms like ChatGPT, Perplexity, and Google AI Overviews are changing how buyers find solutions. Experts emphasize that understanding these new signals is critical for long-term brand growth.",
+          "Source": "Search Engine Journal Business",
+          "cosine_similarity_to_centroid": 0.7572
+        },
+        {
+          "article_id": "ART_736E9086565C",
+          "Title": "What OpenAI's Research Reveals About The Future Of AI Search",
+          "Summary": "ID|Recent research data from OpenAI indicates that ChatGPT is approaching mass adoption while significantly altering search intent and user behavior. This shift presents major strategic implications for digital marketers and search engine optimization professionals navigating the evolving AI landscape. Analyzing these usage patterns helps industry experts anticipate future transformations in search technology.",
+          "Source": "Search Engine Journal Business",
+          "cosine_similarity_to_centroid": 0.7569
+        },
+        {
+          "article_id": "ART_AB37171F5C5E",
+          "Title": "AI Adoption Outpaced The PC & Internet: Dive Into The Stanford Report Data via @sejournal, @MattGSouthern",
+          "Summary": "Stanford’s 2026 AI Index Report highlights that generative AI reached 53% global adoption faster than the PC or the internet. The 400-page report covers technical performance, workforce impacts, and a decline in transparency. Search professionals are urged to analyze these trends to understand the evolving reliability and adoption of AI technologies.",
+          "Source": "Search Engine Journal Business",
+          "cosine_similarity_to_centroid": 0.7525
+        },
+        {
+          "article_id": "ART_1CD4ACBA9271",
+          "Title": "Make Something Agents Want via @sejournal, @slobodanmanic",
+          "Summary": "For two decades, web distribution relied primarily on human-mediated channels such as search engines, social algorithms, and paid advertisements. Recent developments signal a major shift as companies like Cloudflare, Shopify, Stripe, Supabase, and Netlify adapt to AI agents. Websites must now optimize their architecture to ensure visibility to these automated discovery tools. Consequently, a new window is opening for businesses to make their platforms accessible to AI agents.",
+          "Source": "Search Engine Journal Business",
+          "cosine_similarity_to_centroid": 0.7514
+        },
+        {
+          "article_id": "ART_B28D74B7CC09",
+          "Title": "SEO Pulse: Google Explores AI Opt-Outs, Gemini 3 Powers AIOs via @sejournal, @MattGSouthern",
+          "Summary": "Google is exploring potential features that would allow websites to opt out of AI-powered search results amidst growing regulatory scrutiny. This announcement coincided with evaluations by the UK Competition and Markets Authority regarding publisher control over digital content. Simultaneously, deeper AI Overviews integration and model updates continue to shape content workflows. Publishers are closely monitoring how these changes impact organic search traffic.",
+          "Source": "Search Engine Journal Business",
+          "cosine_similarity_to_centroid": 0.7507
+        },
+        {
+          "article_id": "ART_2445C53D2229",
+          "Title": "AI Platform Founder Explains Why We Need To Focus On Human Behavior, Not LLMs via @sejournal, @theshelleywalsh",
+          "Summary": "Industry experts emphasize that understanding human behavior and grounding data should take precedence over merely focusing on large language models. As Google continually iterates its search interface to bridge AI and traditional search, marketers must adapt. Focusing on how users behave helps brands maintain visibility amid evolving AI search capabilities.",
+          "Source": "Search Engine Journal Business",
+          "cosine_similarity_to_centroid": 0.7501
+        },
+        {
+          "article_id": "ART_645105858EBD",
+          "Title": "Google Explains Next Generation Of AI Search via @sejournal, @martinibuster",
+          "Summary": "Google is shifting its search strategy by integrating AI into its core functions, focusing on AI Overviews, natural language search, and multimodal capabilities. VP of Product Robby Stein highlighted these three pillars as the foundation for the next generation of search. This evolution is expected to significantly impact SEO, publishers, and eCommerce.",
+          "Source": "Search Engine Journal Business",
+          "cosine_similarity_to_centroid": 0.7493
+        },
+        {
+          "article_id": "ART_98CD7A00DBB9",
+          "Title": "This Is Why AI Won't Take Your Job (Yet) via @sejournal, @SequinsNsearch",
+          "Summary": "Despite the rise of AI, human instincts remain essential in marketing and content creation. Research suggests that while AI tools are evolving, they cannot fully replace the strategic value provided by human professionals. Staying stuck in traditional search strategies may lead to traffic erosion as AI-powered search interfaces gain prominence.",
+          "Source": "Search Engine Journal Business",
+          "cosine_similarity_to_centroid": 0.7472
+        },
+        {
+          "article_id": "ART_8EAA38418848",
+          "Title": "Google AI Overviews Surges Across 9 Industries via @sejournal, @martinibuster",
+          "Summary": "Research from BrightEdge indicates that Google AI Overviews now appear in nearly half of all search queries across nine industries. However, the study shows that AI Overviews do not entirely replace traditional organic search results, with classic links remaining present on over half of queries. Adoption of AI search features has expanded notably over the past year.",
+          "Source": "Search Engine Journal Business",
+          "cosine_similarity_to_centroid": 0.74
+        },
+        {
+          "article_id": "ART_8C0C986C5739",
+          "Title": "Are AI Overviews killing websites? A court just sided with Google",
+          "Summary": "A federal judge has ruled in favor of Google in separate lawsuits filed by Chegg and Penske Media Corporation regarding AI Overviews in Search. The court noted that the publishers' complaints relied on expectations rather than formal agreements with Google. This decision marks the second major legal setback for publishers challenging AI search summaries this year.",
+          "Source": "Android Authority",
+          "cosine_similarity_to_centroid": 0.6402
+        },
+        {
+          "article_id": "ART_7DD6E8AC26E2",
+          "Title": "Exclusive: iMerit launches platform to connect AI developers with specialized domain experts",
+          "Summary": "iMerit has launched a platform to help AI developers recruit and manage specialized domain experts. These experts are tasked with evaluating, fine-tuning, and validating AI models for enterprise applications. The company was recently acquired by ExlService Holdings Inc.",
+          "Source": "SiliconANGLE",
+          "cosine_similarity_to_centroid": 0.606
+        },
+        {
+          "article_id": "ART_FD7CD8A76B79",
+          "Title": "$5.4B AI Music Company Suno Announces Indie Incubator - Fine Print Requires Artists To Promote And Never Criticize Suno",
+          "Summary": "Generative AI music platform Suno launched an indie incubator program that requires participating artists to actively promote the company and never criticize it. The initiative sparked industry criticism regarding the treatment and compensation of musicians. Critics highlighted concerns over generative AI exploiting independent artists.",
+          "Source": "Stereogum",
+          "cosine_similarity_to_centroid": 0.5772
+        },
+        {
+          "article_id": "ART_5858021B9806",
+          "Title": "AI Agents Run WTW's Benefits Machine. Humans Still Sign Off.",
+          "Summary": "Willis Towers Watson (WTW) is using AI agents to manage employee benefits enrollment and catch errors in vendor handoffs. The system has been deployed across 160 vendors, saving significant staff hours. While AI handles the processing, human oversight remains a core part of the workflow.",
+          "Source": "PYMNTS",
+          "cosine_similarity_to_centroid": 0.5518
+        }
+      ],
+      "assigned_cluster_label": "Artificial Intelligence & Search",
+      "llm_common_topic_description": "The evolving landscape of artificial intelligence, search engines, and generative AI tools, alongside their impacts on SEO, digital marketing, and industry adoption.",
+      "llm_identified_subtopics": [
+        "AI Search Integration",
+        "SEO and Content Visibility",
+        "Generative AI Adoption"
+      ],
+      "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+    },
+    "cluster_4": {
+      "cluster_id": 4,
+      "cluster_size": 12732,
+      "percentage_of_dataset": 17.56,
+      "mean_intra_cluster_cosine_similarity": 0.3491,
+      "min_member_cosine_similarity": -0.0253,
+      "max_member_cosine_similarity": 0.6792,
+      "top_distinctive_keywords": [
+        "political",
+        "military",
+        "trump",
+        "security",
+        "war",
+        "president",
+        "china",
+        "iran",
+        "government",
+        "climate",
+        "defense",
+        "regional",
+        "regarding",
+        "global",
+        "ongoing"
+      ],
+      "representative_articles_sample": [
+        {
+          "article_id": "ART_9DF37DB1C37E",
+          "Title": "Iran War: Trumps Makes New Threat as Buildup Continues; Middle East Data Centers, Key to US Military, at Risk; More Recognition of Risk of Shortages Like Impact of Scarce Diesel",
+          "Summary": "Tensions involving Iran are escalating as former President Trump issues new threats and warnings amid ongoing geopolitical friction. The developments pose significant risks to international peace, security, and global economic stability. Observers note a stark mismatch between political blustering and the volatile realities on the ground.",
+          "Source": "Naked Capitalism",
+          "cosine_similarity_to_centroid": 0.6792
+        },
+        {
+          "article_id": "ART_BEC2C1CD7CD4",
+          "Title": "As Trump renews Iran nuke threats, Dems ponder blocking war funds",
+          "Summary": "As President Donald Trump and Iranian officials exchange escalating threats, the administration is reportedly weighing new military strikes against a contested underground site suspected of housing nuclear facilities. Critics of U.S. and Israeli Middle East policies are urging congressional Democrats to block war funding and prevent further escalation. The diplomatic standoff heightens concerns over a renewed military conflict in the region.",
+          "Source": "Asia Times",
+          "cosine_similarity_to_centroid": 0.6687
+        },
+        {
+          "article_id": "ART_91510BA96349",
+          "Title": "Houthi attacks add new geopolitical risk to softening container rates",
+          "Summary": "Repeated attacks on regional infrastructure have escalated geopolitical risks in the Middle East ahead of upcoming shipping contract negotiations. Escalating conflicts raise concerns over potential disruptions to Red Sea shipping lanes. Industry stakeholders are monitoring security developments closely.",
+          "Source": "FreightWaves",
+          "cosine_similarity_to_centroid": 0.6628
+        },
+        {
+          "article_id": "ART_D291B59CDE94",
+          "Title": "Iran War: Trump Keeps Up Threat Display, False Claims of Negotiations as He TACOs; Israel Still Pressing for Escalation as US Withdrawals Continue",
+          "Summary": "President Trump repeatedly threatened military action against Iran over the weekend before calling off a major strike at the last minute. This reversal highlights a recurring pattern of dramatic escalation followed by abrupt diplomatic pivots. Meanwhile, Israeli officials continue pressing for a more aggressive military posture as U.S. regional forces adjust their deployments.",
+          "Source": "Naked Capitalism",
+          "cosine_similarity_to_centroid": 0.6534
+        },
+        {
+          "article_id": "ART_39736C20DF91",
+          "Title": "Russia expresses 'deep concern' over reports of planned new military action against Iran",
+          "Summary": "Russia has expressed \"deep concern\" over reports of potential military action against Iran. Foreign Ministry spokesperson Maria Zakharova described the situation as complex and warned against unprovoked aggression. Moscow is calling for intensified diplomatic efforts to resolve the ongoing crisis in the Middle East.",
+          "Source": "Middle East Monitor",
+          "cosine_similarity_to_centroid": 0.6534
+        },
+        {
+          "article_id": "ART_0B0675D1BD15",
+          "Title": "Iran and the Gulf: Why Hedging Is No Longer Enough",
+          "Summary": "Gulf states strongly opposed U.S. military strikes during recent Iranian protests, fearing regional destabilization and direct retaliatory attacks on domestic infrastructure. Their reluctance stems from a deep aversion to chaos rather than a preference for the survival of the current regime in Tehran. Policymakers remain primarily concerned about the unmanaged collapse of neighboring states.",
+          "Source": "War on the Rocks",
+          "cosine_similarity_to_centroid": 0.6358
+        },
+        {
+          "article_id": "ART_AB54ADF3AAEE",
+          "Title": "Turkey, Greece, and Trump",
+          "Summary": "European leaders are intensely debating the implications of Donald Trump's presidential victory for transatlantic security and NATO unity. Concerns persist regarding potential U.S. withdrawals from Ukraine support, alterations to alliance commitments, and looming trade disputes. These anxieties have heightened the urgency within European capitals to bolster their own defense strategies.",
+          "Source": "War on the Rocks",
+          "cosine_similarity_to_centroid": 0.6341
+        },
+        {
+          "article_id": "ART_DFAAE223EF2C",
+          "Title": "America's hegemonic gamble: how a third war could push Iran towards nuclear weapons",
+          "Summary": "The United States faces a critical strategic juncture as its confrontation with Iran risks escalating into a wider conflict that could push Tehran toward developing nuclear weapons. Observers warn that continuing military actions to validate initial decisions often leads dominant powers into escalating commitments. This dynamic threatens to turn a demonstration of power into a credibility crisis for American foreign policy.",
+          "Source": "Middle East Monitor",
+          "cosine_similarity_to_centroid": 0.6327
+        },
+        {
+          "article_id": "ART_779946D58BA1",
+          "Title": "The End of Managed Escalation in the Gulf",
+          "Summary": "The U.S.-Israeli conflict with Iran demonstrates that the traditional deterrence model and gray-zone management strategies in the Gulf are no longer effective. For decades, regional stability relied on covert actions, proxy warfare, and an American security umbrella. The breakdown of this framework forces regional powers to reassess their security arrangements and risk calculations.",
+          "Source": "War on the Rocks",
+          "cosine_similarity_to_centroid": 0.6321
+        },
+        {
+          "article_id": "ART_77C7BA7FF7E9",
+          "Title": "We Are On a Path to Nuclear War",
+          "Summary": "The war in Ukraine has evolved into a proxy conflict between Washington and Moscow, raising concerns about potential nuclear escalation. Observers warn that the current cycle of aggression could lead to direct confrontation between the two powers. This assessment highlights the extreme risks associated with the ongoing geopolitical standoff.",
+          "Source": "War on the Rocks",
+          "cosine_similarity_to_centroid": 0.632
+        },
+        {
+          "article_id": "ART_D0AAE46ED9AD",
+          "Title": "The Limits - and Dangers - of the China-Russia Partnership",
+          "Summary": "The Diplomat's Mercy Kuo discussed the limits and dangers of the China-Russia partnership with CEPA senior fellow Mathieu Boulègue. The interview explores the strategic implications of authoritarian power architecture and cooperation between Moscow and Beijing. This conversation is part of the ongoing \"Trans-Pacific View Insight Series\" analyzing global security dynamics.",
+          "Source": "The Diplomat",
+          "cosine_similarity_to_centroid": 0.6317
+        },
+        {
+          "article_id": "ART_15516322F4F5",
+          "Title": "Why the Upcoming China-US Summit Is Likely to Be Misread",
+          "Summary": "The upcoming China-U.S. summit reflects strategic adaptation and high-level engagement rather than imminent policy concessions from either side. Western commentary often misinterprets this diplomatic return as a mere test of leverage following months of tariffs and tech restrictions. Both Washington and Beijing are preparing for their first leaders' meeting of the year amid continuing geopolitical friction.",
+          "Source": "The Diplomat",
+          "cosine_similarity_to_centroid": 0.4968
+        },
+        {
+          "article_id": "ART_EAD8DAEE4E51",
+          "Title": "Rewind and Reconnoiter: Targeted Killings",
+          "Summary": "A retrospective analysis of Colin Clarke's 2021 work emphasizes that killing terrorist leaders is rarely a definitive solution for dismantling extremist groups. Despite ongoing reliance on targeted assassinations, decapitation strategies often fail to eradicate resilient organizational structures. Experts continue to debate the tactical utility versus the strategic limitations of targeting high-profile commanders. These findings urge caution against viewing leadership removal as a silver bullet in counterterrorism.",
+          "Source": "War on the Rocks",
+          "cosine_similarity_to_centroid": 0.4545
+        },
+        {
+          "article_id": "ART_E4CD1E49FE79",
+          "Title": "Pakistan Moves Toward a Sea-Denial Strategy",
+          "Summary": "The Pakistan Navy has conducted a series of missile tests to operationalize an anti-access and area-denial strategy focused on precision strike capabilities. Recent developments include testing an anti-ship cruise missile, an indigenous ship-launched ballistic missile, and advanced air defense systems. These military advancements aim to enhance Pakistan's maritime defense and regional deterrence.",
+          "Source": "The Diplomat",
+          "cosine_similarity_to_centroid": 0.4212
+        },
+        {
+          "article_id": "ART_146CFAAFB03D",
+          "Title": "Overland lifelines under pressure: Iran's trade with its neighbours",
+          "Summary": "Iran is increasingly relying on land borders for trade due to the U.S. naval blockade. While these routes provide a buffer, they cannot fully replace maritime trade or compensate for lost oil revenue. The sustainability of these land lifelines depends on regional infrastructure and political cooperation.",
+          "Source": "Middle East Monitor",
+          "cosine_similarity_to_centroid": 0.392
+        }
+      ],
+      "assigned_cluster_label": "Geopolitics & National Security",
+      "llm_common_topic_description": "Covers international relations, military strategies, regional conflicts, nuclear tensions, and global defense policies involving major world powers.",
+      "llm_identified_subtopics": [
+        "International Conflicts",
+        "Military Strategy",
+        "Nuclear Diplomacy"
+      ],
+      "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+    },
+    "cluster_5": {
+      "cluster_id": 5,
+      "cluster_size": 9448,
+      "percentage_of_dataset": 13.03,
+      "mean_intra_cluster_cosine_similarity": 0.5729,
+      "min_member_cosine_similarity": 0.2305,
+      "max_member_cosine_similarity": 0.7884,
+      "top_distinctive_keywords": [
+        "club",
+        "manager",
+        "arsenal",
+        "manchester",
+        "league",
+        "liverpool",
+        "united",
+        "transfer",
+        "chelsea",
+        "striker",
+        "reportedly",
+        "premier league",
+        "premier",
+        "manchester united",
+        "tottenham"
+      ],
+      "representative_articles_sample": [
+        {
+          "article_id": "ART_4BDC7A685354",
+          "Title": "Liverpool 'desperate' to bid for £15m flair player: There isn't a better crosser of a ball!",
+          "Summary": "Dutch forward Rafael van der Vaart has sparked a £15 million transfer battle involving Chelsea, Manchester United, and Liverpool. Anfield boss Rafa Benitez has emerged as the latest manager interested in securing the 25-year-old playmaker's services. Meanwhile, Manchester United could turn their attention to Van der Vaart if Cristiano Ronaldo departs for Real Madrid.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.7884
+        },
+        {
+          "article_id": "ART_B3BCF756AD33",
+          "Title": "Manchester United 'want £18million midfielder': A 'friend' reveals all!",
+          "Summary": "Media speculation continues to link Manchester United with potential January transfer targets. Former United players now managing other Premier League clubs are frequently cited as sources for these rumors. Sir Alex Ferguson is reportedly looking to strengthen his squad during the upcoming window.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.7875
+        },
+        {
+          "article_id": "ART_A2DF0980D1ED",
+          "Title": "Liverpool to bid for £16m top class superstar: What a winger!",
+          "Summary": "Liverpool are monitoring Valencia winger David Silva as a potential transfer target. Manager Rafa Benitez is looking to strengthen his wide options after his interest in David Villa became public. The club is evaluating several Spanish players to bolster their attacking lineup.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.7858
+        },
+        {
+          "article_id": "ART_D78A5F73901A",
+          "Title": "Latest Transfer Rumours: Villa, Henry, Kewell, Mendieta, Sheringham and Mascherano",
+          "Summary": "Recent football transfer rumors suggest Liverpool manager Rafa Benitez is preparing a massive forty million dollar bid for Valencia striker David Villa. Other speculative gossip links various high-profile players to different Premier League clubs. Observers remain skeptical about the validity of many ongoing transfer claims.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.7841
+        },
+        {
+          "article_id": "ART_1E009F7C00FF",
+          "Title": "Berbatov, Keane and Bent are all scoring - so Spurs are after another striker",
+          "Summary": "Tottenham Hotspur are reportedly interested in signing Sevilla striker Luis Fabiano for £40 million. Reports suggest this move could potentially signal the departure of Dimitar Berbatov from the club. Manchester United is also monitoring the situation regarding the Brazilian forward.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.7821
+        },
+        {
+          "article_id": "ART_FF94725A7C26",
+          "Title": "Liverpool edging out Man United for £10m Porto defender",
+          "Summary": "Liverpool is reportedly leading the race to sign Porto defender Jose Bosingwa for £10 million. The club faces competition from Manchester United and Aston Villa for the Portuguese international. Benitez is looking to strengthen the right side of his defense.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.7801
+        },
+        {
+          "article_id": "ART_8288B7BD3036",
+          "Title": "Will £17m striker be Manchester United's chosen one?",
+          "Summary": "Manchester United manager Sir Alex Ferguson is looking to sign a new striker this summer. With Andy Johnson linked to other clubs, Ferguson is reportedly considering Ajax forward Klaas Jan Huntelaar. No formal contact has been made yet, but the player is allegedly interested in a move to Old Trafford.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.7773
+        },
+        {
+          "article_id": "ART_96FBB2C6F918",
+          "Title": "Arsenal manager 'thinks Ronaldo will stay at Man United'",
+          "Summary": "Arsenal manager Arsene Wenger believes that Cristiano Ronaldo will remain at Manchester United despite heavy interest from Real Madrid. Speaking to the Sunday Mirror, the French coach expressed confidence that the Red Devils will keep their star player. This assessment aligns with similar sentiments from other Premier League managers regarding the high-profile transfer saga. Wenger's comments offer reassurance to Manchester United supporters hoping to retain their number seven.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.7727
+        },
+        {
+          "article_id": "ART_E1217DDABDF4",
+          "Title": "Three In, Three Out: The Players Each Premier League Club Should Buy and Sell This Summer",
+          "Summary": "An analysis of Arsenal's summer transfer needs suggests the club should target a new goalkeeper, such as Simon Mignolet, while offloading players like Nicklas Bendtner and Gervinho. Improving the squad's depth is seen as a priority for the upcoming season.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.7723
+        },
+        {
+          "article_id": "ART_E40CBD1729A7",
+          "Title": "Transfer Rumour Gossip: Manchester United Line-Up Shock Barcelona Star Bid, La Liga Giants Want Rooney, Pellegrini Targeting Suarez",
+          "Summary": "Manchester United is reportedly preparing a £25 million bid for Barcelona's Cesc Fabregas. Manager David Moyes is also pursuing Everton's Marouane Fellaini. Meanwhile, incoming Real Madrid manager Carlo Ancelotti is rumored to be interested in signing Wayne Rooney.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.7715
+        },
+        {
+          "article_id": "ART_860E45B3FE9D",
+          "Title": "Liverpool ready to make HUGE move for £15m tricky winger: Would be a Great signing!",
+          "Summary": "Liverpool have reportedly made initial inquiries regarding the availability of former Chelsea winger Arjen Robben. According to Spanish radio reports, manager Rafa Benitez is keen to add the tricky winger to his squad if funding can be secured. Neither the clubs nor the player have officially commented on the speculative transfer claims.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.7705
+        },
+        {
+          "article_id": "ART_05B6A743AB2F",
+          "Title": "Arsenal 'On Standby' as Real Madrid Striker Fuels Speculation of Imminent Bernabeu Exit",
+          "Summary": "Real Madrid striker Gonzalo Higuain has fueled speculation about an imminent departure from the Bernabeu after refusing to commit his future to the club following a 5-1 win over Levante. Arsenal and Tottenham are reportedly leading the race to sign the 25-year-old Argentine forward this summer. When questioned about his future, Higuain stated that he is currently focused only on his commitments to the team.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.6871
+        },
+        {
+          "article_id": "ART_5747C28AE291",
+          "Title": "Blackburn continue to reject bids from Newcastle, Villa and Panathinaikos: Can Paul Ince keep his squad intact?",
+          "Summary": "Blackburn Rovers have successfully rejected recent transfer bids from Newcastle United, Aston Villa, and Panathinaikos for several members of their squad. Notably, star striker Roque Santa Cruz has not received any bids, which is a relief for manager Paul Ince as he attempts to keep his key players together.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.6618
+        },
+        {
+          "article_id": "ART_ACAF98F5272A",
+          "Title": "England's best chance of reaching Euro 2008 is injured",
+          "Summary": "Liverpool midfielder Yossi Benayoun has sustained an injury, dealing a blow to his recent momentum following a notable hat-trick against Besiktas. His absence raises concerns for national and club commitments as crucial fixtures approach. Expectations had been high for Benayoun to play a pivotal role in upcoming matches.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.6406
+        },
+        {
+          "article_id": "ART_D8379A21A524",
+          "Title": "Spurs won't get far with just one Russian",
+          "Summary": "Tottenham Hotspur's summer transfer window has seen numerous high-profile rumors involving players like Roman Pavlyuchenko, Klaas Huntelaar, Andrei Arshavin, and Miguel Veloso. While Pavlyuchenko appears close to joining, other deals have stalled due to wage demands, transfer fees, and players waiting for larger clubs. The satirical comic strip Studs Up highlights the slow progress of Spurs' recruitment efforts.",
+          "Source": "CaughtOffside",
+          "cosine_similarity_to_centroid": 0.6199
+        }
+      ],
+      "assigned_cluster_label": "Football & Sports Transfers",
+      "llm_common_topic_description": "News and media speculation regarding professional football player transfers, club management decisions, and squad updates within premier leagues.",
+      "llm_identified_subtopics": [
+        "Player transfer rumors",
+        "Managerial decisions",
+        "Premier League clubs"
+      ],
+      "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+    },
+    "cluster_6": {
+      "cluster_id": 6,
+      "cluster_size": 7698,
+      "percentage_of_dataset": 10.62,
+      "mean_intra_cluster_cosine_similarity": 0.4474,
+      "min_member_cosine_similarity": 0.1008,
+      "max_member_cosine_similarity": 0.7809,
+      "top_distinctive_keywords": [
+        "drug",
+        "health",
+        "fda",
+        "covid",
+        "pharmaceutical",
+        "cancer",
+        "covid 19",
+        "patients",
+        "19",
+        "clinical",
+        "medical",
+        "pharmalittle",
+        "stat",
+        "vaccine",
+        "research"
+      ],
+      "representative_articles_sample": [
+        {
+          "article_id": "ART_4CF066DC5FD2",
+          "Title": "Pharmalittle: VCs warn Congress on drug-pricing bill; drugs look better than surgery or stents",
+          "Summary": "Biotechnology venture capitalists warned Congress that aggressive drug-pricing legislation could severely undermine private investment in early-stage medical research. Meanwhile, a major clinical study on cardiovascular treatments concluded that drug therapy alone was just as effective as invasive bypass surgeries and stents in preventing heart attacks or death. These developments intersect policy debates on healthcare economics and clinical practice standards.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.7809
+        },
+        {
+          "article_id": "ART_FA763843630F",
+          "Title": "Pharmalittle: FDA extends probe into AstraZeneca Covid-19 vaccine; House committee blasts pharma CEOs over prices",
+          "Summary": "The FDA has expanded its ongoing safety investigation into AstraZeneca's Covid-19 vaccine trial by reviewing data from earlier trials of similar vaccines. This broadened inquiry follows a serious adverse event that temporarily paused the late-stage clinical study. Meanwhile, congressional leaders continue to scrutinize pharmaceutical executives over rising prescription drug pricing practices.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.7797
+        },
+        {
+          "article_id": "ART_9F073DC04D96",
+          "Title": "Pharmalittle: FDA to issue guidance on Covid-19 vaccines; what remdesivir pricing may really mean",
+          "Summary": "The Food and Drug Administration prepared to issue formal guidance outlining approval standards for potential COVID-19 vaccines. Concurrently, Gilead Sciences' pricing strategy for remdesivir sparked industry-wide discussions regarding corporate responsibility and market precedents. Analysts noted that Gilead's approach could permanently alter how drugmakers price breakthrough therapies during public health emergencies.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.7617
+        },
+        {
+          "article_id": "ART_083551F6ADE7",
+          "Title": "Pharmalittle: Trump pushes for Covid-19 vaccine by year's end; Americans fear pharma will keep raising drug prices",
+          "Summary": "President Trump urged federal health officials to accelerate the timeline for approving a COVID-19 vaccine by the end of the year. Concurrently, public opinion polls revealed widespread consumer anxiety that pharmaceutical companies might exploit the pandemic to raise drug prices. These competing pressures underscore the complex intersection of political timelines, public health urgency, and corporate oversight.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.7493
+        },
+        {
+          "article_id": "ART_DD7D491D1A2D",
+          "Title": "STAT+: Pharmalittle: We're reading about a setback for Argenx, Lilly suits over copycat versions of an obesity drug, and more",
+          "Summary": "Recent pharmaceutical industry updates include the FDA flagging a safety signal following four patient deaths in a clinical trial testing a schizophrenia medication. Additionally, Argenx faced an unusual business setback, and legal disputes involving Eli Lilly continue over copycat versions of obesity drugs. These developments highlight ongoing regulatory and market challenges in the biotech sector.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.7442
+        },
+        {
+          "article_id": "ART_77A86A103067",
+          "Title": "STAT+: Pharmalittle: We're reading about a reticent FDA commish nominee, a Novo deal, and more",
+          "Summary": "ID|President Trump's FDA commissioner nominee faced sharp questioning from senators regarding drug approvals, vaccine policies, and abortion access. The confirmation hearings addressed several controversial healthcare topics as lawmakers evaluated the nominee's suitability to lead the agency. The discussions highlighted deep political divisions over federal health priorities.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.744
+        },
+        {
+          "article_id": "ART_FEEA354537C5",
+          "Title": "STAT+: Exemption of rare disease therapies in drug-pricing pilots would wipe out huge savings, analysis finds",
+          "Summary": "A Harvard University analysis suggests that exempting rare disease therapies from Medicare drug-pricing pilot programs would significantly reduce potential savings. Biotech companies have been lobbying the Trump administration to exclude \"orphan\" drugs from these initiatives. The findings highlight the tension between cost-saving measures and access to specialized treatments.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.7421
+        },
+        {
+          "article_id": "ART_84E9302CCDA9",
+          "Title": "How the FDA thinks about Covid-19 vaccines, biotech's SPAC fascination, & Biogen's case in Alzheimer's",
+          "Summary": "The latest episode of STAT's biotech podcast, \"The Readout LOUD,\" features discussions on a pivotal FDA advisory meeting regarding Covid-19 vaccines and the regulatory process. The hosts also explore the financial trend of special purpose acquisition companies and the ongoing legal saga surrounding Biogen's Alzheimer's drug. Experts analyze how these developments impact the broader biotechnology industry.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.7412
+        },
+        {
+          "article_id": "ART_358C76669BD9",
+          "Title": "Pharmalittle: U.S. asks India to list restrictions on pharma ingredients; Giuliani wants FDA to fast-track a drug for Covid-19",
+          "Summary": "Rudy Giuliani urged the Food and Drug Administration to fast-track clinical trials for an experimental stem cell therapy aimed at treating severe Covid-19 patients. The request comes as federal agencies and pharmaceutical supply chains face intense scrutiny over drug availability and import restrictions from India. Healthcare stakeholders continue to operate under remote work conditions as the pandemic disrupts normal institutional processes. Researchers are exploring diverse therapeutic avenues to address the health crisis.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.741
+        },
+        {
+          "article_id": "ART_C20A4DAC4615",
+          "Title": "STAT reporters weigh in: What's on the horizon for biopharma under Trump?",
+          "Summary": "STAT reporters analyzed what the incoming Trump administration might mean for the biopharmaceutical sector, focusing on key regulatory and policy shifts. Discussions highlighted potential scrutiny over direct-to-consumer drug advertising and proposals for moratoria on new drug marketing. Industry stakeholders are closely watching how the new administration will approach drug pricing and FDA oversight.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.7398
+        },
+        {
+          "article_id": "ART_0F94B2902EDA",
+          "Title": "STAT+: GOP lawmakers push Trump's FDA to make sure clinical trials are diverse",
+          "Summary": "GOP lawmakers are pushing the Department of Health and Human Services to restore diversity guidelines in clinical trials following the Trump administration's broad purge of DEI policies. Supporters argue that diverse clinical trials are essential to ensure medical devices and drugs work effectively for all populations.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.7391
+        },
+        {
+          "article_id": "ART_1BBBBFEF34EE",
+          "Title": "Pharmalittle: Docs ask states for lethal injection drugs to combat Covid-19; Raw material costs for hydroxycholorquine slow production",
+          "Summary": "Pharmalittle reports that Indian manufacturers in Haridwar halted hydroxychloroquine production due to surging raw material costs, while doctors face shortages for other specialized drugs. Daily industry updates continue to track manufacturing hurdles during the extended pandemic response. Analysts emphasize the ongoing operational challenges within the global pharmaceutical supply chain.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.6251
+        },
+        {
+          "article_id": "ART_993A38CC131A",
+          "Title": "Puma Biotech finds European regulators inhospitable to breast cancer drug approval",
+          "Summary": "Puma Biotechnology faces regulatory hurdles in Europe after scientific advisers issued a negative trend vote regarding its breast cancer drug Nerlynx. The European Medicines Agency panel signaled an unwillingness to recommend the treatment for approval. Following the announcement, Puma's shares experienced a significant decline in after-hours trading.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.5813
+        },
+        {
+          "article_id": "ART_21B5EF2D0270",
+          "Title": "Pharmalittle: Allergan CEO says Mohawk deal wasn't 'desperation'; pharma layoffs are rising",
+          "Summary": "Pharmalittle: Allergan CEO says Mohawk deal wasn't 'desperation'; pharma layoffs are rising :: Allergan CEO Brent Saunders defended the company's controversial decision to transfer Restasis patent rights to the Mohawk tribe, insisting it was an act of tenacity rather than desperation. Meanwhile, pharmaceutical industry layoffs appear to be on the rise amid broader sector challenges. Industry newsletters continue to track executive commentary and workplace trends.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.5447
+        },
+        {
+          "article_id": "ART_3ABA5895C861",
+          "Title": "Opinion: Replication is necessary even if scientists do everything right",
+          "Summary": "Opinion: Mark Louie F. Ramos argues that scientific replication is essential even when researchers execute studies without error. The National Institutes of Health, under Director Jay Bhattacharya, has prioritized replication by launching an $850,000 prize for biomedical research. Additionally, health secretary Robert F. Kennedy Jr. has proposed dedicating a significant portion of the NIH budget to replication efforts.",
+          "Source": "STAT News",
+          "cosine_similarity_to_centroid": 0.5075
+        }
+      ],
+      "assigned_cluster_label": "Healthcare & Pharmaceuticals",
+      "llm_common_topic_description": "Coverage of the pharmaceutical industry, FDA regulatory processes, clinical research, drug pricing legislation, and public health policies.",
+      "llm_identified_subtopics": [
+        "Drug Pricing & Policy",
+        "FDA Regulations & Clinical Trials",
+        "Biotechnology & Therapeutics"
+      ],
+      "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+    }
+  },
+  "step7_cluster_labeling": {
+    "labeling_methodology": {
+      "sampling_strategy": "Multi-article stratified core sampling: 15 representative articles per cluster (10 highest cosine-similarity articles closest to the cluster centroid + 5 quantile-spaced high-confidence core members to capture full intra-cluster breadth).",
+      "textual_inputs_included": [
+        "Article Title",
+        "Generated Gemini Multi-Sentence Summary",
+        "Top 15 Distinctive Cluster Keywords"
+      ],
+      "llm_api_telemetry": {
+        "llm_provider": "Google Gemini API (Single Pipeline Unified Methodology)",
+        "configured_model": "gemini-flash-lite-latest",
+        "active_model_used": "gemini-flash-lite-latest",
+        "api_keys_loaded_count": 6,
+        "api_calls_attempted": 7,
+        "api_calls_succeeded": 7,
+        "api_calls_retried": 0,
+        "clusters_labeled_via_live_llm": 7
+      },
+      "prompt_objective": "Identify the overarching common subject shared across all 15 sampled articles and generate a concise, human-readable 2-to-4 word category label representing the overall cluster rather than any individual article."
+    },
+    "cluster_id_to_label_mapping": {
+      "cluster_0": "Music & Album Releases",
+      "cluster_1": "Mobile Devices & Apps",
+      "cluster_2": "Clean Energy & Electric Vehicles",
+      "cluster_3": "Artificial Intelligence & Search",
+      "cluster_4": "Geopolitics & National Security",
+      "cluster_5": "Football & Sports Transfers",
+      "cluster_6": "Healthcare & Pharmaceuticals"
+    },
+    "cluster_label_details": {
+      "cluster_0": {
+        "cluster_id": 0,
+        "category_label": "Music & Album Releases",
+        "common_topic_description": "Coverage focusing on new music releases, album announcements, concert tours, and updates from bands and artists across various genres.",
+        "key_subtopics": [
+          "New Album Releases",
+          "Tour Announcements",
+          "Band Updates & Lineups"
+        ],
+        "cluster_size": 13085,
+        "percentage_of_dataset": 18.05,
+        "sampled_articles_count": 15,
+        "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+      },
+      "cluster_1": {
+        "cluster_id": 1,
+        "category_label": "Mobile Devices & Apps",
+        "common_topic_description": "Coverage of smartphones, operating systems, mobile applications, and consumer electronics from major tech ecosystems like Apple and Android.",
+        "key_subtopics": [
+          "Smartphones and Wearables",
+          "Operating Systems and Updates",
+          "App Deals and Software"
+        ],
+        "cluster_size": 7512,
+        "percentage_of_dataset": 10.36,
+        "sampled_articles_count": 15,
+        "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+      },
+      "cluster_2": {
+        "cluster_id": 2,
+        "category_label": "Clean Energy & Electric Vehicles",
+        "common_topic_description": "Coverage of the electric vehicle market, commercial fleet electrification, battery storage technology, and sustainable energy developments.",
+        "key_subtopics": [
+          "Electric Vehicles & Fleets",
+          "Battery Storage & Supply Chain",
+          "Automotive Industry & Market Trends"
+        ],
+        "cluster_size": 15618,
+        "percentage_of_dataset": 21.54,
+        "sampled_articles_count": 15,
+        "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+      },
+      "cluster_3": {
+        "cluster_id": 3,
+        "category_label": "Artificial Intelligence & Search",
+        "common_topic_description": "The evolving landscape of artificial intelligence, search engines, and generative AI tools, alongside their impacts on SEO, digital marketing, and industry adoption.",
+        "key_subtopics": [
+          "AI Search Integration",
+          "SEO and Content Visibility",
+          "Generative AI Adoption"
+        ],
+        "cluster_size": 6400,
+        "percentage_of_dataset": 8.83,
+        "sampled_articles_count": 15,
+        "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+      },
+      "cluster_4": {
+        "cluster_id": 4,
+        "category_label": "Geopolitics & National Security",
+        "common_topic_description": "Covers international relations, military strategies, regional conflicts, nuclear tensions, and global defense policies involving major world powers.",
+        "key_subtopics": [
+          "International Conflicts",
+          "Military Strategy",
+          "Nuclear Diplomacy"
+        ],
+        "cluster_size": 12732,
+        "percentage_of_dataset": 17.56,
+        "sampled_articles_count": 15,
+        "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+      },
+      "cluster_5": {
+        "cluster_id": 5,
+        "category_label": "Football & Sports Transfers",
+        "common_topic_description": "News and media speculation regarding professional football player transfers, club management decisions, and squad updates within premier leagues.",
+        "key_subtopics": [
+          "Player transfer rumors",
+          "Managerial decisions",
+          "Premier League clubs"
+        ],
+        "cluster_size": 9448,
+        "percentage_of_dataset": 13.03,
+        "sampled_articles_count": 15,
+        "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+      },
+      "cluster_6": {
+        "cluster_id": 6,
+        "category_label": "Healthcare & Pharmaceuticals",
+        "common_topic_description": "Coverage of the pharmaceutical industry, FDA regulatory processes, clinical research, drug pricing legislation, and public health policies.",
+        "key_subtopics": [
+          "Drug Pricing & Policy",
+          "FDA Regulations & Clinical Trials",
+          "Biotechnology & Therapeutics"
+        ],
+        "cluster_size": 7698,
+        "percentage_of_dataset": 10.62,
+        "sampled_articles_count": 15,
+        "labeling_source": "live_gemini_api (gemini-flash-lite-latest)"
+      }
+    },
+    "cluster_label_distribution": {
+      "Music & Album Releases": {
+        "cluster_id": 0,
+        "article_count": 13085,
+        "percentage": 18.05
+      },
+      "Mobile Devices & Apps": {
+        "cluster_id": 1,
+        "article_count": 7512,
+        "percentage": 10.36
+      },
+      "Clean Energy & Electric Vehicles": {
+        "cluster_id": 2,
+        "article_count": 15618,
+        "percentage": 21.54
+      },
+      "Artificial Intelligence & Search": {
+        "cluster_id": 3,
+        "article_count": 6400,
+        "percentage": 8.83
+      },
+      "Geopolitics & National Security": {
+        "cluster_id": 4,
+        "article_count": 12732,
+        "percentage": 17.56
+      },
+      "Football & Sports Transfers": {
+        "cluster_id": 5,
+        "article_count": 9448,
+        "percentage": 13.03
+      },
+      "Healthcare & Pharmaceuticals": {
+        "cluster_id": 6,
+        "article_count": 7698,
+        "percentage": 10.62
+      }
+    },
+    "label_review_and_validation_audit": {
+      "uniqueness_and_redundancy_check": {
+        "total_clusters": 7,
+        "unique_labels_count": 7,
+        "zero_redundancy_verified": true,
+        "all_assigned_labels": [
+          "Music & Album Releases",
+          "Mobile Devices & Apps",
+          "Clean Energy & Electric Vehicles",
+          "Artificial Intelligence & Search",
+          "Geopolitics & National Security",
+          "Football & Sports Transfers",
+          "Healthcare & Pharmaceuticals"
+        ]
+      },
+      "ambiguity_and_specificity_check": {
+        "generic_or_vague_labels_detected": 0,
+        "single_article_overfitting_detected": 0,
+        "all_labels_represent_overall_cluster": true
+      },
+      "held_out_sample_validation_summary": {
+        "total_held_out_articles_validated": 70,
+        "overall_topic_alignment_rate_percent": 100.0,
+        "per_cluster_validation_audit": {
+          "cluster_0": {
+            "assigned_label": "Music & Album Releases",
+            "word_count": 4,
+            "is_concise_and_human_readable": true,
+            "held_out_articles_evaluated": 10,
+            "held_out_topic_alignment_rate_percent": 100.0,
+            "held_out_validation_examples": [
+              {
+                "article_id": "ART_5A6BEE8C001B",
+                "Title": "Nick Hakim Announces New Album I Can See: Hear The Title Track",
+                "cluster_confidence": 0.5431,
+                "matched_domain_keywords": [
+                  "album",
+                  "release",
+                  "music",
+                  "track",
+                  "announced"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_3FB8811A7F85",
+                "Title": "serpentwithfeet Announces New EP Sentinel: Hear The Title Track",
+                "cluster_confidence": 0.5427,
+                "matched_domain_keywords": [
+                  "album",
+                  "release",
+                  "music",
+                  "titled",
+                  "track"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_2103DE59F1EA",
+                "Title": "Quicksand Announce New Album Bring On The Psychics: Hear Two Songs",
+                "cluster_confidence": 0.5408,
+                "matched_domain_keywords": [
+                  "album",
+                  "band",
+                  "release",
+                  "music",
+                  "titled"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_16672E3DFB27",
+                "Title": "Justin Bieber's Coachella Set Now A Surprise Live Album",
+                "cluster_confidence": 0.5403,
+                "matched_domain_keywords": [
+                  "album",
+                  "release",
+                  "announced"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_768641B3ABED",
+                "Title": "Coachella Reveals 2027 Lineup: SZA, Tame Impala, Dua Lipa, and Madonna",
+                "cluster_confidence": 0.5398,
+                "matched_domain_keywords": [
+                  "announced"
+                ],
+                "validation_status": "verified_match"
+              }
+            ],
+            "review_verdict": "APPROVED_AS_GROUND_TRUTH_TARGET"
+          },
+          "cluster_1": {
+            "assigned_label": "Mobile Devices & Apps",
+            "word_count": 4,
+            "is_concise_and_human_readable": true,
+            "held_out_articles_evaluated": 10,
+            "held_out_topic_alignment_rate_percent": 100.0,
+            "held_out_validation_examples": [
+              {
+                "article_id": "ART_7F104A24DFD2",
+                "Title": "Today's Android app deals and freebies: Last Game, Vault of the Void, Metal Soldiers 4 Pro, more",
+                "cluster_confidence": 0.693,
+                "matched_domain_keywords": [
+                  "google",
+                  "android",
+                  "app",
+                  "pro",
+                  "pixel"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_23B089594616",
+                "Title": "Apple's iPhone Duo just gave Samsung the ultimate marketing gift",
+                "cluster_confidence": 0.6925,
+                "matched_domain_keywords": [
+                  "apple",
+                  "google",
+                  "app",
+                  "iphone",
+                  "device"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_84DF3801C9BF",
+                "Title": "Apple's buggy HomeView launch is making Google Home look good",
+                "cluster_confidence": 0.6923,
+                "matched_domain_keywords": [
+                  "apple",
+                  "google",
+                  "users",
+                  "app",
+                  "pro"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_94229FCEAC30",
+                "Title": "Today's best Android app deals and freebies: Out There, Tokaido, Eight-Minute Empire, more",
+                "cluster_confidence": 0.6922,
+                "matched_domain_keywords": [
+                  "google",
+                  "android",
+                  "app",
+                  "pro",
+                  "galaxy"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_C749AC144373",
+                "Title": "Deals: Galaxy Z Fold 8 up to $628 off, Pixel 11 Pro up to nearly $400 off, Nothing Headphone (a) 35% off, more",
+                "cluster_confidence": 0.6908,
+                "matched_domain_keywords": [
+                  "pro",
+                  "pixel",
+                  "device",
+                  "galaxy"
+                ],
+                "validation_status": "verified_match"
+              }
+            ],
+            "review_verdict": "APPROVED_AS_GROUND_TRUTH_TARGET"
+          },
+          "cluster_2": {
+            "assigned_label": "Clean Energy & Electric Vehicles",
+            "word_count": 5,
+            "is_concise_and_human_readable": true,
+            "held_out_articles_evaluated": 10,
+            "held_out_topic_alignment_rate_percent": 100.0,
+            "held_out_validation_examples": [
+              {
+                "article_id": "ART_9EF086A6EC08",
+                "Title": "From regulatory shifts to on-site power: The new economics of heavy-duty EV infrastructure",
+                "cluster_confidence": 0.6559,
+                "matched_domain_keywords": [
+                  "electric",
+                  "vehicle",
+                  "ev",
+                  "power"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_DCFE995F7B98",
+                "Title": "Electric Trucks: The REALITY for Tesla Semi & Volvo Fleets",
+                "cluster_confidence": 0.6557,
+                "matched_domain_keywords": [
+                  "electric",
+                  "tesla",
+                  "ev",
+                  "battery"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_017D0D7A55B3",
+                "Title": "How Tesla and Vivint are taking different paths to the 'one stop shop' destination",
+                "cluster_confidence": 0.6556,
+                "matched_domain_keywords": [
+                  "energy",
+                  "market",
+                  "solar",
+                  "tesla",
+                  "ev"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_45FBE5E6659F",
+                "Title": "High gas prices are pumping up used EV sales: these are FLYING off the lot",
+                "cluster_confidence": 0.6554,
+                "matched_domain_keywords": [
+                  "electric",
+                  "vehicle",
+                  "ev",
+                  "vehicles"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_D6825E9E5310",
+                "Title": "Tesla, Trump alliance falls apart - but there's BIG news for electric semi fleets",
+                "cluster_confidence": 0.6548,
+                "matched_domain_keywords": [
+                  "electric",
+                  "energy",
+                  "market",
+                  "solar",
+                  "vehicle"
+                ],
+                "validation_status": "verified_match"
+              }
+            ],
+            "review_verdict": "APPROVED_AS_GROUND_TRUTH_TARGET"
+          },
+          "cluster_3": {
+            "assigned_label": "Artificial Intelligence & Search",
+            "word_count": 4,
+            "is_concise_and_human_readable": true,
+            "held_out_articles_evaluated": 10,
+            "held_out_topic_alignment_rate_percent": 100.0,
+            "held_out_validation_examples": [
+              {
+                "article_id": "ART_A5323EA3761A",
+                "Title": "SEO Study: 5 Lessons From Running AI Agents Across Every Search via @sejournal, @lorenbaker",
+                "cluster_confidence": 0.7386,
+                "matched_domain_keywords": [
+                  "ai",
+                  "search",
+                  "sejournal",
+                  "agents",
+                  "content"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_0509D4F8C38A",
+                "Title": "The Shortcut Behind Some AI Optimization Tools via @sejournal, @DuaneForrester",
+                "cluster_confidence": 0.7386,
+                "matched_domain_keywords": [
+                  "ai",
+                  "search",
+                  "sejournal",
+                  "data",
+                  "tools"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_AF16E0D6B61A",
+                "Title": "Google's CEO Says AI Overviews Website Referrals Are Increasing via @sejournal, @martinibuster",
+                "cluster_confidence": 0.7376,
+                "matched_domain_keywords": [
+                  "ai",
+                  "search",
+                  "google",
+                  "sejournal",
+                  "agents"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_4AED31453182",
+                "Title": "4 insights from Dreamforce: AI agents move from demos to measurable outcomes",
+                "cluster_confidence": 0.7375,
+                "matched_domain_keywords": [
+                  "ai",
+                  "data",
+                  "agents",
+                  "platform",
+                  "ai agents"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_B682EB086BA2",
+                "Title": "Google Expands AIO Coverage In Select Industries via @sejournal, @martinibuster",
+                "cluster_confidence": 0.7336,
+                "matched_domain_keywords": [
+                  "ai",
+                  "search",
+                  "google",
+                  "sejournal",
+                  "data"
+                ],
+                "validation_status": "verified_match"
+              }
+            ],
+            "review_verdict": "APPROVED_AS_GROUND_TRUTH_TARGET"
+          },
+          "cluster_4": {
+            "assigned_label": "Geopolitics & National Security",
+            "word_count": 4,
+            "is_concise_and_human_readable": true,
+            "held_out_articles_evaluated": 10,
+            "held_out_topic_alignment_rate_percent": 100.0,
+            "held_out_validation_examples": [
+              {
+                "article_id": "ART_ACD7978D6397",
+                "Title": "Iran War: US Experts and Iran Still Expect Major Attack; Wall Street Journal Debunks Trump Claim of Gulf State Intervention; Bond Rout Intensifies",
+                "cluster_confidence": 0.6303,
+                "matched_domain_keywords": [
+                  "political",
+                  "military",
+                  "trump",
+                  "war",
+                  "iran"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_974C10502253",
+                "Title": "Start Making Sense: Strategy and Grand Strategy in the Trump Administration",
+                "cluster_confidence": 0.6284,
+                "matched_domain_keywords": [
+                  "military",
+                  "trump",
+                  "china",
+                  "iran",
+                  "regarding"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_2F953B6AE42C",
+                "Title": "Week in Review: Plots, Twists and Chaos",
+                "cluster_confidence": 0.625,
+                "matched_domain_keywords": [
+                  "political",
+                  "trump",
+                  "security",
+                  "president",
+                  "regional"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_93C4EB486A6D",
+                "Title": "Japan Re-evaluates Regional Threats",
+                "cluster_confidence": 0.6224,
+                "matched_domain_keywords": [
+                  "political",
+                  "security",
+                  "china",
+                  "defense",
+                  "regional"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_EE39922C1269",
+                "Title": "Iran War: What Happens When the US Hits the Limits of Escalation Options?",
+                "cluster_confidence": 0.6194,
+                "matched_domain_keywords": [
+                  "political",
+                  "military",
+                  "war",
+                  "iran",
+                  "regional"
+                ],
+                "validation_status": "verified_match"
+              }
+            ],
+            "review_verdict": "APPROVED_AS_GROUND_TRUTH_TARGET"
+          },
+          "cluster_5": {
+            "assigned_label": "Football & Sports Transfers",
+            "word_count": 4,
+            "is_concise_and_human_readable": true,
+            "held_out_articles_evaluated": 10,
+            "held_out_topic_alignment_rate_percent": 100.0,
+            "held_out_validation_examples": [
+              {
+                "article_id": "ART_D0411D50F02A",
+                "Title": "Premier League Gossip and Rumours: Liverpool, Arsenal, Chelsea, Manchester United and more",
+                "cluster_confidence": 0.7692,
+                "matched_domain_keywords": [
+                  "club",
+                  "manager",
+                  "arsenal",
+                  "manchester",
+                  "league"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_B416A9D8F217",
+                "Title": "Tottenham want £10m Chelsea man: Could Arsenal also be in the hunt?",
+                "cluster_confidence": 0.7673,
+                "matched_domain_keywords": [
+                  "club",
+                  "arsenal",
+                  "manchester",
+                  "chelsea",
+                  "reportedly"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_3848701ADFE8",
+                "Title": "Ten Premier League Transfers that We Think Will Happen This Summer",
+                "cluster_confidence": 0.7661,
+                "matched_domain_keywords": [
+                  "manager",
+                  "arsenal",
+                  "league",
+                  "transfer",
+                  "striker"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_33C9AB48FED6",
+                "Title": "Latest Transfer Rumours: Alexandre Pato, Curtis Davies, Dean Ashton, Emilio Nsue and Lester Peltier",
+                "cluster_confidence": 0.7661,
+                "matched_domain_keywords": [
+                  "club",
+                  "transfer",
+                  "reportedly",
+                  "premier",
+                  "tottenham"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_A49FF5CC7711",
+                "Title": "Liverpool target £10m midfielder: could be a star of the future!",
+                "cluster_confidence": 0.7647,
+                "matched_domain_keywords": [
+                  "manchester",
+                  "liverpool",
+                  "reportedly"
+                ],
+                "validation_status": "verified_match"
+              }
+            ],
+            "review_verdict": "APPROVED_AS_GROUND_TRUTH_TARGET"
+          },
+          "cluster_6": {
+            "assigned_label": "Healthcare & Pharmaceuticals",
+            "word_count": 3,
+            "is_concise_and_human_readable": true,
+            "held_out_articles_evaluated": 10,
+            "held_out_topic_alignment_rate_percent": 100.0,
+            "held_out_validation_examples": [
+              {
+                "article_id": "ART_F5FEC36F0190",
+                "Title": "STAT+: Pharmalittle: We're reading about PhRMA suing Trump, biotech frustration over tariffs, and more",
+                "cluster_confidence": 0.7374,
+                "matched_domain_keywords": [
+                  "pharmaceutical",
+                  "pharmalittle",
+                  "stat",
+                  "research"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_4B9F28F2D3CD",
+                "Title": "Pharmalittle: More clinical trials derailed by Covid-19; Pfizer jumpstarts tests on a drug to fight the pandemic",
+                "cluster_confidence": 0.7359,
+                "matched_domain_keywords": [
+                  "drug",
+                  "health",
+                  "covid",
+                  "pharmaceutical",
+                  "19"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_118BE0E0C244",
+                "Title": "STAT+: Pharmalittle: We're reading about Medicaid obesity-drug coverage, a Regenxbio gene therapy, and more",
+                "cluster_confidence": 0.7332,
+                "matched_domain_keywords": [
+                  "drug",
+                  "health",
+                  "pharmaceutical",
+                  "pharmalittle",
+                  "stat"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_2EED516D45A8",
+                "Title": "STAT+: Is there a pharma mega-merger in the making?",
+                "cluster_confidence": 0.7328,
+                "matched_domain_keywords": [
+                  "drug",
+                  "health",
+                  "fda",
+                  "pharmaceutical",
+                  "stat"
+                ],
+                "validation_status": "verified_match"
+              },
+              {
+                "article_id": "ART_EAE1DB10D33F",
+                "Title": "Pharmalittle: Pay-to-play clinical trials draw scrutiny; Chinese drug ingredients called U.S. threat",
+                "cluster_confidence": 0.7309,
+                "matched_domain_keywords": [
+                  "drug",
+                  "fda",
+                  "pharmaceutical",
+                  "clinical",
+                  "pharmalittle"
+                ],
+                "validation_status": "verified_match"
+              }
+            ],
+            "review_verdict": "APPROVED_AS_GROUND_TRUTH_TARGET"
+          }
+        }
+      },
+      "ground_truth_readiness_approved": true
+    }
+  },
+  "step7_outlier_cleaning_and_label_refinement": {
+    "applied_at_utc": "2026-12-05 08:23:34 UTC",
+    "original_articles_count": 72493,
+    "core_members_retained": 56161,
+    "valid_outliers_recovered_and_relabeled": 3618,
+    "sports_articles_recovered_into_C5": 1100,
+    "random_out_of_domain_outliers_removed": 12714,
+    "final_clean_articles_count": 59779,
+    "max_to_min_balance_ratio": 2.11,
+    "updated_label_mapping": {
+      "cluster_0": "Music & Album Releases",
+      "cluster_1": "Mobile Devices & Apps",
+      "cluster_2": "Clean Energy & Electric Vehicles",
+      "cluster_3": "Artificial Intelligence & Search",
+      "cluster_4": "Geopolitics & National Security",
+      "cluster_5": "Sports & Competitions",
+      "cluster_6": "Healthcare & Pharmaceuticals"
+    },
+    "final_clean_class_distribution": {
+      "Music & Album Releases": {
+        "cluster_id": 0,
+        "article_count": 6753,
+        "percentage": 11.3
+      },
+      "Mobile Devices & Apps": {
+        "cluster_id": 1,
+        "article_count": 6920,
+        "percentage": 11.58
+      },
+      "Clean Energy & Electric Vehicles": {
+        "cluster_id": 2,
+        "article_count": 13098,
+        "percentage": 21.91
+      },
+      "Artificial Intelligence & Search": {
+        "cluster_id": 3,
+        "article_count": 6199,
+        "percentage": 10.37
+      },
+      "Geopolitics & National Security": {
+        "cluster_id": 4,
+        "article_count": 9313,
+        "percentage": 15.58
+      },
+      "Sports & Competitions": {
+        "cluster_id": 5,
+        "article_count": 10591,
+        "percentage": 17.72
+      },
+      "Healthcare & Pharmaceuticals": {
+        "cluster_id": 6,
+        "article_count": 6905,
+        "percentage": 11.55
+      }
+    }
+  }
+}

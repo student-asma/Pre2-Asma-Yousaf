@@ -1,0 +1,11 @@
+======================================================================
+UNSEEN TEST SET EVALUATION LOG — roberta-base (8,967 HELD-OUT ARTICLES)
+Inference Time: 25.15s
+======================================================================
+Test Accuracy:        96.40%
+Test Macro-F1:        96.34%
+Test Weighted-F1:     96.40%
+Test Macro Precision: 96.33%
+Test Macro Recall:    96.35%
+Macro ROC-AUC:        99.67%
+Mean Confidence:      96.09%

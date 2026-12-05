@@ -1,0 +1,56 @@
+{
+  "stage": "Step 2: Data Cleaning",
+  "project_name": "End-to-End News Article Processing, Clustering, and Classification Pipeline",
+  "random_seed": 42,
+  "input_paths": {
+    "raw_scraped_csv": "Scraper_Data/scrapped_data.csv"
+  },
+  "output_paths": {
+    "clean_data_csv": "Clean_Data/clean_data.csv",
+    "summary_json": "Clean_Data/summary.json"
+  },
+  "required_columns": [
+    "article_id",
+    "Title",
+    "Source",
+    "Origin",
+    "Content",
+    "Time",
+    "Author",
+    "Description",
+    "timezone",
+    "feed_category",
+    "word_count"
+  ],
+  "cleaning_rules": {
+    "normalize_unicode_nfkc": true,
+    "fix_encoding_mojibake": true,
+    "strip_html_and_scripts": true,
+    "remove_navigation_and_boilerplate": true,
+    "standardize_datetime_format": "%Y-%m-%d %H:%M:%S",
+    "target_timezone": "UTC",
+    "validate_origin_urls": true,
+    "strip_url_tracking_params": true,
+    "deduplication": {
+      "check_exact_origin_url": true,
+      "check_canonical_origin_url": true,
+      "check_normalized_title": true,
+      "check_content_fingerprint_prefix_chars": 250
+    },
+    "quality_thresholds": {
+      "min_title_chars": 15,
+      "max_title_chars": 180,
+      "min_title_words": 3,
+      "min_description_chars": 60,
+      "max_description_chars": 1500,
+      "min_content_chars": 300,
+      "max_content_chars": 25000,
+      "min_content_words": 50,
+      "min_content_sentences": 3,
+      "min_alpha_char_ratio": 0.70,
+      "min_unique_word_ratio": 0.22,
+      "min_ascii_printable_ratio": 0.92,
+      "min_english_stopwords": 4
+    }
+  }
+}

@@ -1,0 +1,16 @@
+======================================================================
+TRANSFORMER MODEL TRAINING LOG — roberta-base (6 EPOCHS, LS = 0.05)
+Generated UTC: 2026-12-05 14:40:37 UTC
+Train Set: 41,845 | Val Set: 8,967 | Test Set: 8,967
+Hyperparameters: {"batch_size": 32, "eval_batch_size": 64, "learning_rate": 2e-05, "weight_decay": 0.01, "label_smoothing": 0.05, "warmup_ratio": 0.1, "num_epochs": 6, "max_grad_norm": 1.0, "early_stopping_patience": 6, "selection_metric": "macro_f1", "use_fp16_if_cuda": true, "num_workers": 2}
+======================================================================
+
+Epoch 1/6 | Time: 434.66s | Train Loss: 0.5903 | Train Acc: 86.52% | Val Loss: 0.1660 | Val Acc: 95.20% | Val Macro-F1: 95.01%
+Epoch 2/6 | Time: 433.7s | Train Loss: 0.3494 | Train Acc: 96.24% | Val Loss: 0.1741 | Val Acc: 95.52% | Val Macro-F1: 95.26%
+Epoch 3/6 | Time: 432.97s | Train Loss: 0.3149 | Train Acc: 97.69% | Val Loss: 0.1543 | Val Acc: 96.32% | Val Macro-F1: 96.22%
+Epoch 4/6 | Time: 433.46s | Train Loss: 0.2905 | Train Acc: 98.68% | Val Loss: 0.1636 | Val Acc: 96.11% | Val Macro-F1: 95.96%
+Epoch 5/6 | Time: 433.49s | Train Loss: 0.2735 | Train Acc: 99.36% | Val Loss: 0.1676 | Val Acc: 96.51% | Val Macro-F1: 96.39%
+Epoch 6/6 | Time: 432.85s | Train Loss: 0.2650 | Train Acc: 99.64% | Val Loss: 0.1710 | Val Acc: 96.53% | Val Macro-F1: 96.45%
+
+Completed 6 Epochs in 2620.13s | Saved Checkpoint @ Epoch 6/6
+Val Accuracy: 96.53% | Val Macro-F1: 96.45%

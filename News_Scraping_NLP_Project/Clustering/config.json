@@ -1,0 +1,64 @@
+{
+  "stage": "Step 6 & Step 7: Unsupervised Clustering & LLM Cluster Labeling",
+  "project_name": "End-to-End News Article Processing, Clustering, and Classification Pipeline",
+  "random_seed": 42,
+  "input_paths": {
+    "processed_data_csv": "Processed_Data/processed_data.csv",
+    "embeddings_npy": "Processed_Data/embeddings.npy"
+  },
+  "output_paths": {
+    "cluster_data_csv": "Cluster_Data/cluster_data.csv",
+    "cluster_summary_json": "Cluster_Data/summary.json"
+  },
+  "feature_columns_prefix": "emb_",
+  "num_feature_dimensions": 384,
+  "drop_predefined_category_column": true,
+  "predefined_category_column_name": "feed_category",
+  "clustering_settings": {
+    "target_n_clusters": 7,
+    "kmeans_parameter_sweep": {
+      "k_values": [5, 6, 7, 8, 9],
+      "n_init": 15,
+      "max_iter": 300,
+      "random_state": 42
+    },
+    "minibatch_kmeans": {
+      "n_clusters": 7,
+      "batch_size": 2048,
+      "n_init": 10,
+      "random_state": 42
+    },
+    "dbscan_parameter_sweep": {
+      "sample_size": 10000,
+      "eps_values": [0.68, 0.74, 0.80],
+      "min_samples_values": [10, 15, 25],
+      "metric": "euclidean"
+    },
+    "uncertainty_and_outlier_handling": {
+      "confidence_metric": "cosine_similarity_to_centroid",
+      "core_confidence_threshold": 0.30,
+      "reassign_dbscan_noise_to_nearest_centroid": true
+    },
+    "evaluation_metrics": [
+      "silhouette_score_cosine",
+      "silhouette_score_euclidean",
+      "davies_bouldin_index",
+      "calinski_harabasz_index",
+      "intra_cluster_cosine_similarity",
+      "inter_cluster_centroid_separation",
+      "cluster_size_distribution",
+      "manual_keyword_and_article_inspection"
+    ],
+    "eval_sample_size": 12000
+  },
+  "cluster_labeling_settings": {
+    "representative_articles_per_cluster": 15,
+    "core_centroid_samples": 10,
+    "diverse_high_confidence_samples": 5,
+    "top_keywords_per_cluster": 15,
+    "llm_provider": "Google Gemini API (Single Pipeline Unified Method)",
+    "api_endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent",
+    "model_name": "gemini-flash-lite-latest",
+    "api_key_env_var": "GEMINI_API_KEY"
+  }
+}

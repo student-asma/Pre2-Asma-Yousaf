@@ -1,0 +1,22 @@
+==============================================================================
+NEWS ARTICLE CLASSIFICATION REPORT — roberta-base (UNSEEN TEST SET)
+==============================================================================
+Model Architecture:   roberta-base (12-Layer Encoder-Only Transformer, 125M params)
+Evaluation Dataset:   Train-Test_Data/test.csv (8,967 unseen articles, 0% leakage)
+Test Accuracy:        96.40% (8,644/8,967 correct)
+Test Macro-F1:        96.34%
+Test Weighted-F1:     96.40%
+Macro ROC-AUC:        99.67%
+Mean Confidence:      96.09% (Correct: 96.30% | Wrong: 90.31%)
+
+PER-CLASS CLASSIFICATION REPORT
+------------------------------------------------------------------------------
+Category                            |    Prec |     Rec |      F1 | Support
+------------------------------------------------------------------------------
+Music & Album Releases              |  0.9810 |  0.9674 |  0.9742 |    1013
+Mobile Devices & Apps               |  0.9643 |  0.9634 |  0.9639 |    1038
+Clean Energy & Electric Vehicles    |  0.9542 |  0.9532 |  0.9537 |    1965
+Artificial Intelligence & Search    |  0.9264 |  0.9473 |  0.9367 |     930
+Geopolitics & National Security     |  0.9520 |  0.9506 |  0.9513 |    1397
+Sports & Competitions               |  0.9931 |  0.9937 |  0.9934 |    1588
+Healthcare & Pharmaceuticals        |  0.9719 |  0.9691 |  0.9705 |    1036

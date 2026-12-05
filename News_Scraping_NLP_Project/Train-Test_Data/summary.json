@@ -1,0 +1,179 @@
+{
+  "stage": "Step 8: Stratified Train / Validation / Test Dataset Splitting",
+  "generated_at_utc": "2026-12-05 08:25:43 UTC",
+  "processing_time_seconds": 24.06,
+  "random_seed": 42,
+  "stratify_column": "cluster_id",
+  "target_label_column": "cluster_label",
+  "input_dataset": "G:\\news_scraping_project\\Cluster_Data\\cluster_data.csv",
+  "total_articles": 59779,
+  "split_ratios_configured": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "split_sizes": {
+    "train_count": 41845,
+    "train_percentage": 70.0,
+    "val_count": 8967,
+    "val_percentage": 15.0,
+    "test_count": 8967,
+    "test_percentage": 15.0
+  },
+  "zero_data_leakage_verification": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0,
+    "unique_article_ids_preserved": true,
+    "all_rows_accounted_for": true
+  },
+  "class_id_to_label_mapping": {
+    "0": "Music & Album Releases",
+    "1": "Mobile Devices & Apps",
+    "2": "Clean Energy & Electric Vehicles",
+    "3": "Artificial Intelligence & Search",
+    "4": "Geopolitics & National Security",
+    "5": "Sports & Competitions",
+    "6": "Healthcare & Pharmaceuticals"
+  },
+  "per_split_class_distribution": {
+    "train": {
+      "cluster_0": {
+        "cluster_id": 0,
+        "cluster_label": "Music & Album Releases",
+        "count": 4727,
+        "percentage": 11.3
+      },
+      "cluster_1": {
+        "cluster_id": 1,
+        "cluster_label": "Mobile Devices & Apps",
+        "count": 4844,
+        "percentage": 11.58
+      },
+      "cluster_2": {
+        "cluster_id": 2,
+        "cluster_label": "Clean Energy & Electric Vehicles",
+        "count": 9169,
+        "percentage": 21.91
+      },
+      "cluster_3": {
+        "cluster_id": 3,
+        "cluster_label": "Artificial Intelligence & Search",
+        "count": 4339,
+        "percentage": 10.37
+      },
+      "cluster_4": {
+        "cluster_id": 4,
+        "cluster_label": "Geopolitics & National Security",
+        "count": 6519,
+        "percentage": 15.58
+      },
+      "cluster_5": {
+        "cluster_id": 5,
+        "cluster_label": "Sports & Competitions",
+        "count": 7414,
+        "percentage": 17.72
+      },
+      "cluster_6": {
+        "cluster_id": 6,
+        "cluster_label": "Healthcare & Pharmaceuticals",
+        "count": 4833,
+        "percentage": 11.55
+      }
+    },
+    "validation": {
+      "cluster_0": {
+        "cluster_id": 0,
+        "cluster_label": "Music & Album Releases",
+        "count": 1013,
+        "percentage": 11.3
+      },
+      "cluster_1": {
+        "cluster_id": 1,
+        "cluster_label": "Mobile Devices & Apps",
+        "count": 1038,
+        "percentage": 11.58
+      },
+      "cluster_2": {
+        "cluster_id": 2,
+        "cluster_label": "Clean Energy & Electric Vehicles",
+        "count": 1964,
+        "percentage": 21.9
+      },
+      "cluster_3": {
+        "cluster_id": 3,
+        "cluster_label": "Artificial Intelligence & Search",
+        "count": 930,
+        "percentage": 10.37
+      },
+      "cluster_4": {
+        "cluster_id": 4,
+        "cluster_label": "Geopolitics & National Security",
+        "count": 1397,
+        "percentage": 15.58
+      },
+      "cluster_5": {
+        "cluster_id": 5,
+        "cluster_label": "Sports & Competitions",
+        "count": 1589,
+        "percentage": 17.72
+      },
+      "cluster_6": {
+        "cluster_id": 6,
+        "cluster_label": "Healthcare & Pharmaceuticals",
+        "count": 1036,
+        "percentage": 11.55
+      }
+    },
+    "test": {
+      "cluster_0": {
+        "cluster_id": 0,
+        "cluster_label": "Music & Album Releases",
+        "count": 1013,
+        "percentage": 11.3
+      },
+      "cluster_1": {
+        "cluster_id": 1,
+        "cluster_label": "Mobile Devices & Apps",
+        "count": 1038,
+        "percentage": 11.58
+      },
+      "cluster_2": {
+        "cluster_id": 2,
+        "cluster_label": "Clean Energy & Electric Vehicles",
+        "count": 1965,
+        "percentage": 21.91
+      },
+      "cluster_3": {
+        "cluster_id": 3,
+        "cluster_label": "Artificial Intelligence & Search",
+        "count": 930,
+        "percentage": 10.37
+      },
+      "cluster_4": {
+        "cluster_id": 4,
+        "cluster_label": "Geopolitics & National Security",
+        "count": 1397,
+        "percentage": 15.58
+      },
+      "cluster_5": {
+        "cluster_id": 5,
+        "cluster_label": "Sports & Competitions",
+        "count": 1588,
+        "percentage": 17.71
+      },
+      "cluster_6": {
+        "cluster_id": 6,
+        "cluster_label": "Healthcare & Pharmaceuticals",
+        "count": 1036,
+        "percentage": 11.55
+      }
+    }
+  },
+  "output_files": {
+    "train_csv": "G:\\news_scraping_project\\Train-Test_Data\\train.csv",
+    "val_csv": "G:\\news_scraping_project\\Train-Test_Data\\val.csv",
+    "test_csv": "G:\\news_scraping_project\\Train-Test_Data\\test.csv",
+    "summary_json": "G:\\news_scraping_project\\Train-Test_Data\\summary.json"
+  }
+}

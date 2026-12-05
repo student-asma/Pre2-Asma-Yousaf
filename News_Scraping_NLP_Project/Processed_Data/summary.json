@@ -1,0 +1,160 @@
+{
+  "stage": "Step 3, Step 4 & Step 5: Article Summarization & Feature Engineering",
+  "generated_at_utc": "2026-12-01 08:48:39 UTC",
+  "random_seed": 42,
+  "input_csv": "G:\\news_scraping_project\\Clean_Data\\clean_data.csv",
+  "output_csv": "G:\\news_scraping_project\\Processed_Data\\processed_data.csv",
+  "processing_time_seconds": 2834.08,
+  "provider_information": {
+    "provider_name": "Google Gemini API (Multi-Key Parallel Batch Summarization)",
+    "api_endpoint": "https://generativelanguage.googleapis.com/v1beta",
+    "primary_model": "models/gemini-3.1-flash-lite",
+    "active_model_pool": [
+      "models/gemini-3.1-flash-lite",
+      "models/gemini-3.5-flash-lite",
+      "models/gemini-flash-lite-latest"
+    ],
+    "secret_management": "Environment Variable (GEMINI_API_KEY, 6-Key Rotation Pool) - Never stored in config files",
+    "rate_limit_delay_sec": 0.15,
+    "batch_size_per_request": 60,
+    "parallel_workers": 15,
+    "max_retries_configured": 8,
+    "single_method_pure_llm_api": true
+  },
+  "processing_counts": {
+    "total_records_received": 72493,
+    "successfully_summarized_count": 72493,
+    "failed_or_empty_summaries_count": 0,
+    "api_statistics": {
+      "llm_provider": "Google Gemini API (Multi-Key Parallel Batch Summarization)",
+      "active_models_used": [
+        "models/gemini-3.1-flash-lite",
+        "models/gemini-3.5-flash-lite",
+        "models/gemini-flash-lite-latest"
+      ],
+      "api_keys_loaded_count": 6,
+      "api_batches_attempted": 1064,
+      "api_batches_succeeded": 1010,
+      "api_batches_retried": 54,
+      "api_batches_failed": 0,
+      "articles_summarized_via_llm_api": 72493,
+      "articles_summarized_via_extractive_engine": 0,
+      "total_articles_summarized": 72493,
+      "summarization_method": "100% Pure Google Gemini LLM API (Single-Method Multi-Key Batch Summarization)"
+    }
+  },
+  "summary_quality_compliance": {
+    "max_sentences_allowed": 5,
+    "max_sentences_observed": 5,
+    "min_sentences_observed": 1,
+    "average_sentence_count": 2.95,
+    "summaries_exceeding_5_sentences": 0,
+    "compliance_rate_percent": 100.0,
+    "average_summary_length_chars": 345.3,
+    "average_summary_word_count": 50.0,
+    "original_to_summary_compression_ratio": 14.27
+  },
+  "feature_engineering": {
+    "stage": "Step 5: Feature Engineering (Named Entities + Pre-trained Semantic Embeddings — No TF-IDF, No PCA)",
+    "processing_time_seconds": 2798.0,
+    "primary_textual_inputs": [
+      "Title",
+      "Summary",
+      "entities"
+    ],
+    "named_entity_extraction": {
+      "column_name": "entities",
+      "articles_with_entities_count": 72425,
+      "coverage_percent": 99.91,
+      "included_in_embedding_input": true
+    },
+    "input_representation_experiment": {
+      "sample_size_evaluated": 2000,
+      "embedding_model_evaluated": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_dimensions": 384,
+      "separate_title_and_summary_embeddings_cosine_silhouette": 0.0815,
+      "combined_title_and_summary_sequence_cosine_silhouette": 0.0759,
+      "title_emphasized_combined_sequence_cosine_silhouette": 0.0726,
+      "selected_strategy": "combined_title_and_summary_sequence",
+      "justification": "Passing Title + '. ' + Summary together as a single unified text sequence into the pre-trained Transformer (sentence-transformers/all-MiniLM-L6-v2) allows the 6-layer multi-head self-attention mechanism to attend jointly across headline entities and summary sentences, preserving richer cross-sentence semantic relationships than encoding Title and Summary separately."
+    },
+    "text_normalization_applied": {
+      "unicode_nfkc_normalization": true,
+      "urls_and_control_chars_removed": true,
+      "whitespace_collapsed": true,
+      "natural_sentence_syntax_preserved_for_transformer_attention": true,
+      "stopwords_removed": false,
+      "normalization_rationale": "Unlike bag-of-words TF-IDF, pre-trained Transformer models (all-MiniLM-L6-v2) rely on natural word order, prepositions, and sentence syntax for multi-head self-attention; therefore, Unicode/URL noise is stripped while grammatical structure is preserved."
+    },
+    "semantic_embedding_representation": {
+      "method": "Pre-trained Transformer Semantic Embeddings (Sentence-BERT)",
+      "pretrained_model_name": "sentence-transformers/all-MiniLM-L6-v2",
+      "execution_backend": "sentence-transformers/all-MiniLM-L6-v2 (onnx/model_quint8_avx2.onnx)",
+      "architecture": "6-Layer MiniLM Transformer Encoder (12 Attention Heads, WordPiece Tokenizer)",
+      "pooling_operation": "Attention-Mask-Weighted Mean Pooling",
+      "l2_unit_sphere_normalized": true,
+      "mean_vector_l2_norm": 1.0,
+      "max_token_sequence_length": 128,
+      "embedding_matrix_shape": [
+        72493,
+        384
+      ],
+      "embedding_dtype": "float32",
+      "stored_embedding_file": "G:\\news_scraping_project\\Processed_Data\\embeddings.npy",
+      "stored_embedding_relative_path": "Processed_Data/embeddings.npy",
+      "csv_reference_columns": [
+        "embedding_file",
+        "embedding_index",
+        "embedding_dim",
+        "embedding_l2_norm"
+      ],
+      "total_features_generated": 384,
+      "tfidf_used": false,
+      "pca_or_dimensionality_reduction_applied": false,
+      "feature_column_prefix": "emb_",
+      "feature_dimensions_range": "emb_000 .. emb_383",
+      "justification": "Pre-trained sentence-transformers/all-MiniLM-L6-v2 maps each article's Title + Summary directly into a dense 384-dimensional semantic vector space trained on over 1 billion sentence pairs. The (72493, 384) float32 embedding matrix is stored in Processed_Data/embeddings.npy and referenced in Processed_Data/processed_data.csv via embedding_file and embedding_index (0..72492), without TF-IDF or PCA dimensionality reduction."
+    }
+  },
+  "dataset_preservation_verification": {
+    "intermediate_datasets_preserved": [
+      "Scraper_Data/scrapped_data.csv (77,000 raw records)",
+      "Clean_Data/clean_data.csv (72,493 cleaned records)",
+      "Processed_Data/processed_data.csv (72,493 100% Gemini-API-summarized + 384-dim all-MiniLM-L6-v2 semantic embedding records)"
+    ],
+    "unique_article_ids_preserved": 72493,
+    "total_columns_in_processed_data": 19,
+    "metadata_and_summary_columns": [
+      "article_id",
+      "Title",
+      "Source",
+      "Origin",
+      "Content",
+      "Time",
+      "Author",
+      "Description",
+      "timezone",
+      "feed_category",
+      "word_count",
+      "Summary",
+      "summary_sentence_count",
+      "summary_word_count",
+      "embedding_file",
+      "embedding_index",
+      "embedding_dim",
+      "embedding_l2_norm",
+      "entities"
+    ],
+    "embedding_feature_columns_count": 0,
+    "embedding_feature_columns_range": "emb_000 .. emb_383",
+    "category_distribution": {
+      "Business_Finance": 10945,
+      "Technology_AI": 10707,
+      "Sports": 10658,
+      "Politics_World": 10450,
+      "Environment_Energy": 10302,
+      "Health_Science": 10222,
+      "Entertainment_Culture": 9209
+    }
+  }
+}

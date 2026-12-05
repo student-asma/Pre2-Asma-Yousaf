@@ -1,0 +1,59 @@
+{
+  "stage": "Step 9: Transformer-Based Multi-Encoder News Classification, Comparison & Evaluation",
+  "project_name": "End-to-End News Article Processing, Clustering, and Classification Pipeline",
+  "random_seed": 42,
+  "input_paths": {
+    "train_csv": "Train-Test_Data/train.csv",
+    "val_csv": "Train-Test_Data/val.csv",
+    "test_csv": "Train-Test_Data/test.csv",
+    "split_summary_json": "Train-Test_Data/summary.json"
+  },
+  "output_paths": {
+    "model_result_dir": "Model_Result",
+    "checkpoints_dir": "Model_Result/checkpoints",
+    "best_model_dir": "Model_Result/best_model",
+    "comparison_report_json": "Model_Result/model_comparison.json",
+    "test_predictions_csv": "Model_Result/test_predictions.csv",
+    "test_report_json": "Model_Result/test_evaluation_report.json",
+    "summary_json": "Model_Result/summary.json"
+  },
+  "text_input_settings": {
+    "title_column": "Title",
+    "summary_column": "Summary",
+    "target_id_column": "cluster_id",
+    "target_label_column": "cluster_label",
+    "num_labels": 7,
+    "max_seq_length": 192
+  },
+  "candidate_encoder_models": [
+    {
+      "short_name": "distilbert",
+      "pretrained_name": "distilbert-base-uncased",
+      "architecture_type": "Encoder-Only Transformer (6-Layer Distilled BERT, 66M params)"
+    },
+    {
+      "short_name": "bert",
+      "pretrained_name": "bert-base-uncased",
+      "architecture_type": "Encoder-Only Transformer (12-Layer Google BERT, 110M params)"
+    },
+    {
+      "short_name": "roberta",
+      "pretrained_name": "roberta-base",
+      "architecture_type": "Encoder-Only Transformer (12-Layer Robustly Optimized BERT, 125M params)"
+    }
+  ],
+  "training_hyperparameters": {
+    "batch_size": 32,
+    "eval_batch_size": 64,
+    "learning_rate": 2e-5,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.05,
+    "warmup_ratio": 0.10,
+    "num_epochs": 6,
+    "max_grad_norm": 1.0,
+    "early_stopping_patience": 6,
+    "selection_metric": "macro_f1",
+    "use_fp16_if_cuda": true,
+    "num_workers": 2
+  }
+}
