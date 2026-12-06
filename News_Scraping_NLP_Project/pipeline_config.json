@@ -1,0 +1,103 @@
+{
+  "pipeline_name": "End-to-End News Article Processing, Clustering & Transformer Classification Pipeline",
+  "author": "Asma Yousaf",
+  "random_seed": 42,
+  "log_dir": "logs",
+  "summary_file": "logs/pipeline_run_summary.json",
+  "stages": [
+    {
+      "name": "scrape",
+      "description": "Stage 1: Multi-source RSS, Requests & Selenium news scraping",
+      "cmd": ["python", "Scraping/main.py"],
+      "cwd": ".",
+      "outputs": ["Scraper_Data/scrapped_data.csv", "Scraper_Data/summary.json"],
+      "csv_gate": "Scraper_Data/scrapped_data.csv",
+      "min_rows": 50000,
+      "requires_env": [],
+      "max_retries": 3,
+      "backoff_seconds": [20, 40, 80]
+    },
+    {
+      "name": "clean",
+      "description": "Stage 2: Unicode NFKC normalization, HTML stripping & 3-level deduplication",
+      "cmd": ["python", "Data_Clean/main.py"],
+      "cwd": ".",
+      "outputs": ["Clean_Data/clean_data.csv", "Clean_Data/summary.json"],
+      "csv_gate": "Clean_Data/clean_data.csv",
+      "min_rows": 50000,
+      "requires_env": [],
+      "max_retries": 2,
+      "backoff_seconds": [10, 20]
+    },
+    {
+      "name": "summarize",
+      "description": "Stage 3: 100% Google Gemini API parallel batch summarization",
+      "cmd": ["python", "Preprocessing/summarizer.py"],
+      "cwd": ".",
+      "outputs": ["Processed_Data/processed_data.csv"],
+      "csv_gate": "Processed_Data/processed_data.csv",
+      "min_rows": 50000,
+      "requires_env": ["GEMINI_API_KEY"],
+      "max_retries": 3,
+      "backoff_seconds": [20, 40, 80]
+    },
+    {
+      "name": "features",
+      "description": "Stage 4: Named Entity extraction & 384-D all-MiniLM-L6-v2 ONNX embeddings",
+      "cmd": ["python", "Preprocessing/features.py"],
+      "cwd": ".",
+      "outputs": ["Processed_Data/embeddings.npy", "Processed_Data/summary.json"],
+      "csv_gate": null,
+      "min_rows": 0,
+      "requires_env": [],
+      "max_retries": 2,
+      "backoff_seconds": [15, 30]
+    },
+    {
+      "name": "cluster",
+      "description": "Stage 5: Unsupervised Spherical K-Means (K=7) & Gemini JSON cluster labeling",
+      "cmd": ["python", "Clustering/main.py", "--stage", "all"],
+      "cwd": ".",
+      "outputs": ["Cluster_Data/cluster_data.csv", "Cluster_Data/summary.json"],
+      "csv_gate": "Cluster_Data/cluster_data.csv",
+      "min_rows": 50000,
+      "requires_env": ["GEMINI_API_KEY"],
+      "max_retries": 3,
+      "backoff_seconds": [20, 40, 80]
+    },
+    {
+      "name": "split",
+      "description": "Stage 6: Stratified 70/15/15 Train/Validation/Test splitting (seed=42)",
+      "cmd": ["python", "Preprocessing/split.py"],
+      "cwd": ".",
+      "outputs": [
+        "Train-Test_Data/train.csv",
+        "Train-Test_Data/val.csv",
+        "Train-Test_Data/test.csv",
+        "Train-Test_Data/summary.json"
+      ],
+      "csv_gate": null,
+      "min_rows": 0,
+      "requires_env": [],
+      "max_retries": 2,
+      "backoff_seconds": [10, 20]
+    },
+    {
+      "name": "train",
+      "description": "Stage 7: Fine-tune & evaluate RoBERTa-base classifier (6 epochs, LS=0.05)",
+      "cmd": ["python", "Model/main.py"],
+      "cwd": ".",
+      "outputs": [
+        "Model_Result/best_model.pt",
+        "Model_Result/test_report.txt",
+        "Model_Result/train.log",
+        "Model_Result/test.log"
+      ],
+      "csv_gate": null,
+      "min_rows": 0,
+      "requires_env": [],
+      "max_retries": 1,
+      "backoff_seconds": [30]
+    }
+  ]
+}
