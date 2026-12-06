@@ -177,21 +177,50 @@ python Clustering/main.py --stage all
 # Stage 8: Stratified Train / Validation / Test Split (70/15/15)
 python Preprocessing/split.py
 
-# Stage 9: Fine-Tune & Evaluate roberta-base Classifier
-python Model/main.py
+# Stage 9: Fine-Tune & Evaluate roberta-base Classifier (End-to-End or Separately)
+python Model/main.py             # Runs training + evaluation together
+python Model/train.py            # Run training only (saves checkpoints + best_model.pt)
+python Model/test.py             # Run test-set evaluation only (generates test_report.txt + plots)
 # (Recommended on GPU: open Model/roberta_news_classifier.ipynb in Google Colab)
 ```
 
 ---
 
-## 6. Key Hyperparameters (`Model/config.json`)
-| Parameter | Value | Purpose |
-| :--- | :---: | :--- |
-| **Model Architecture** | `roberta-base` (125M) | 12-Layer Encoder-Only Transformer for NLU classification |
-| **Input Representation** | `Title — Summary` (`max_length=192`) | Captures headline + 3-sentence Gemini summary cleanly |
-| **Loss Function** | `CrossEntropyLoss(label_smoothing=0.05)` | Prevents overconfidence and improves probability calibration |
-| **Optimizer & Regularization** | `AdamW` (`lr=2e-5`, `weight_decay=0.01`) | Standard Transformer fine-tuning without catastrophic forgetting |
-| **LR Scheduler** | Linear Warmup (`10%`) + Linear Decay | Stabilizes early gradient updates and converges smoothly |
-| **Batch Size / Precision** | `32` (Eval `64`), `fp16` Mixed Precision | Optimal GPU throughput and stable gradient estimation |
-| **Epochs & Checkpointing** | `6` Epochs, Best Val Macro-F1 saved | Prevents overfitting while capturing full convergence |
-| **Random Seed** | `42` | Full reproducibility across splits, clustering, and training |
+## 6. Input & Output Datasets Documentation
+
+| Stage | Input File(s) | Output File(s) | Full Dataset Count | Key Columns / Structure |
+| :--- | :--- | :--- | :---: | :--- |
+| **1. Scraping** | `Scraping/config.json` (200 RSS feeds across 148 sources) | `Scraper_Data/scrapped_data.csv`, `summary.json` | **77,000** | `Title`, `Source`, `Origin`, `Content`, `Time`, `Author`, `Description`, `feed_category` |
+| **2. Cleaning** | `Scraper_Data/scrapped_data.csv` | `Clean_Data/clean_data.csv`, `summary.json` | **72,493** *(4,507 removed)* | Adds SHA-256 `article_id`, `timezone` (UTC), `word_count`; NFKC-normalized & 3-level deduplicated |
+| **3–5. Preprocessing** | `Clean_Data/clean_data.csv` | `Processed_Data/processed_data.csv`, `embeddings.npy`, `summary.json` | **72,493** (`72493 × 384` float32) | Adds `Summary` (avg 2.95 sentences, 0 > 5), `entities` (99.91% coverage), binary L2-normalized vectors in `embeddings.npy` (~106 MB) |
+| **6–7B. Clustering & Labeling** | `Processed_Data/processed_data.csv`, `embeddings.npy` | `Cluster_Data/cluster_data.csv`, `summary.json` | **59,779** *(refined pure set)* | Drops `feed_category` (zero leakage); adds `cluster_id` (0–6), `cluster_label` (7 Gemini labels), `cluster_confidence`, `is_core_member` |
+| **8. Dataset Splitting** | `Cluster_Data/cluster_data.csv` | `Train-Test_Data/train.csv`, `val.csv`, `test.csv`, `summary.json` | **41,845 / 8,967 / 8,967** | Stratified 70% / 15% / 15% split on `cluster_id` with `0%` overlap verified by `article_id` |
+| **9. Model & Evaluation** | `Train-Test_Data/*.csv`, `Model/config.json` | `Model_Result/train.log`, `test.log`, `test_report.txt`, PNG plots *(+ `best_model.pt` in full ZIP)* | **8,967** test predictions | Trained weights, per-epoch logs, full classification report, confusion matrix, ROC-AUC & training curves |
+
+---
+
+## 7. Configuration Parameters Across All Pipeline Stages
+
+All pipeline parameters are externalized into JSON configuration files for full reproducibility:
+
+| Config File | Key Parameters & Values | Purpose |
+| :--- | :--- | :--- |
+| **`Scraping/config.json`** | `target_total_articles=77000`, `target_per_category=11000`, `max_workers=32`, `request_timeout_sec=10`, `max_retries=1`, `round_robin_wave_step=250`, `batch_save_size=100`, `respect_robots_txt=true`, `respect_rate_limits=true`, `min_content_length=250`, `min_ascii_ratio=0.92` | Controls multi-threaded RSS/request/Selenium scraping, polite rate limiting, crash-safe batch saving, and initial English quality filtering. |
+| **`Data_Clean/config.json`** | `normalize_unicode_nfkc=true`, `fix_encoding_mojibake=true`, `strip_html_and_scripts=true`, `standardize_datetime_format="%Y-%m-%d %H:%M:%S"` (`UTC`), `check_canonical_origin_url=true`, `check_normalized_title=true`, `check_content_fingerprint_prefix_chars=250`, `min_content_words=50`, `min_content_sentences=3`, `min_alpha_char_ratio=0.70` | Enforces 3-level deduplication (URL, Title, 250-char MD5 content fingerprint), Unicode NFKC normalization, HTML/boilerplate removal, and strict length/language thresholds. |
+| **`Preprocessing/config.json`** | **LLM Summarization:** `model_name="models/gemini-3.1-flash-lite"`, `temperature=0.1`, `articles_per_api_batch=60`, `parallel_workers=15`, `max_retries=8`, `max_sentences=5`, `single_method_pure_llm_api=true`. **Embeddings:** `embedding_model_name="sentence-transformers/all-MiniLM-L6-v2"`, `embedding_dimension=384`, `use_tfidf=false`, `apply_pca=false`, `pooling_strategy="mean_pooling"`, `apply_l2_normalization=true`, `batch_size=128`. **Split:** `train=0.70`, `val=0.15`, `test=0.15`, `random_seed=42`. | Governs 100% pure Gemini API parallel batch summarization, 384-D Sentence-BERT ONNX semantic feature generation, and reproducible stratified 70/15/15 splitting. |
+| **`Clustering/config.json`** | `drop_predefined_category_column=true` (`feed_category`), `target_n_clusters=7`, `kmeans_parameter_sweep` (`k=[5..9]`, `n_init=15`, `max_iter=300`), `dbscan_parameter_sweep` (`eps=[0.68, 0.74, 0.80]`), `core_confidence_threshold=0.30`, `representative_articles_per_cluster=15` (`10` core + `5` diverse), `top_keywords_per_cluster=15`, `model_name="gemini-flash-lite-latest"`. | Guarantees zero data leakage, compares K-Means/MiniBatch/DBSCAN, sets cosine confidence thresholds for outlier auditing, and configures Gemini JSON cluster labeling. |
+| **`Model/config.json`** | `model_name="roberta-base"` (125M), `max_length=192`, `loss="CrossEntropyLoss(label_smoothing=0.05)"`, `optimizer="AdamW"`, `lr=2e-5`, `weight_decay=0.01`, `warmup_ratio=0.10`, `train_batch_size=32`, `eval_batch_size=64`, `fp16=true`, `epochs=6`, `random_seed=42`. | Controls Encoder-Only Transformer fine-tuning, regularization, probability calibration, mixed-precision GPU throughput, and best-checkpoint selection by Validation Macro-F1. |
+
+---
+
+## 8. Key Technical Decisions & Justifications
+
+| Pipeline Stage | Decision Made | Technical Justification |
+| :--- | :--- | :--- |
+| **Scraping** | Hybrid RSS + `requests` + Selenium/Playwright (`32` workers, round-robin waves) | RSS + `requests` handles 95%+ static news feeds at high speed with minimal blocking, while headless browser automation covers JS-rendered pages; round-robin waves ensure balanced 11,000-article coverage per domain. |
+| **Cleaning** | Unicode NFKC + 3-Level Deduplication (Canonical URL, Title, 250-char MD5) | Syndicated news often republishes the same wire story under different URLs or headlines; 3-level deduplication catches exact and near-duplicates while NFKC fixes smart quotes and mojibake. |
+| **Summarization** | 100% Pure Google Gemini API (0 extractive fallbacks) | Mixing extractive and abstractive summaries creates distribution shift for downstream embeddings and classifiers; unified Gemini batching guarantees consistent 2.95-sentence factual summaries (`0` > 5 sentences). |
+| **Feature Engineering** | Named Entities + `all-MiniLM-L6-v2` (384-D ONNX, L2-normalized) — **No TF-IDF, No PCA** | TF-IDF misses semantic synonyms (*"AI"* vs *"neural network"*), and PCA discards subtle topic variance; L2-normalized 384-D dense vectors preserve full semantics and make Euclidean distance monotonic with Cosine similarity. |
+| **Clustering** | Spherical K-Means (`K=7`) over DBSCAN | In 384-D space, DBSCAN suffered from the Curse of Dimensionality and marked `94.1%–100%` of articles as noise, whereas Spherical K-Means achieved `0%` noise, lowest Davies-Bouldin Index (`4.2168`), and clear semantic boundaries. |
+| **Cluster Labeling** | Gemini API (Native JSON) on `15` representative articles + `15` keywords/cluster | Combining 10 centroid-core articles + 5 diverse high-confidence articles prevents bias from a single sub-topic and achieved `100%` topic alignment on 70 unseen held-out articles. |
+| **Classification & Refinement** | `roberta-base` + `label_smoothing=0.05` + Data-Centric Outlier Audit | Encoder-only Transformers excel at discriminative NLU classification; label smoothing calibrated confidence (`96.09%` vs `96.40%` acc), and auditing/cleaning noisy `Cluster 0` outliers delivered the single largest accuracy gain (`+2.0%` over even a 4-model ensemble). |
