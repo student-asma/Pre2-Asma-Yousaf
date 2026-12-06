@@ -14,6 +14,8 @@ A production-grade, modular end-to-end Natural Language Processing (NLP) pipelin
 
 ## 1. End-to-End Pipeline Architecture
 
+![End-to-End Pipeline Architecture](Model_Result/architecture_diagram.png)
+
 ```text
 Step 1: Scraping (77,000 raw articles, 7 RSS/web domains)
    ↓
